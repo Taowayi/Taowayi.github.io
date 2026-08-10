@@ -2,7 +2,7 @@
 class InteractiveEffects {
     constructor() {
         // 尊重用户减少动画偏好
-        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').reduce;
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         // 复用单一 AudioContext,避免泄漏
         this.audioContext = null;
         this.setupAvatarClick();
@@ -177,28 +177,33 @@ class InteractiveEffects {
         }, { passive: true });
     }
     
-    // 彩蛋：Konami代码
+    // 彩蛋：Konami代码 + 双击标题
     setupEasterEggs() {
-        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        const konamiCode = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
         let konamiIndex = 0;
-        
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === konamiCode[konamiIndex]) {
+            const key = e.key.toLowerCase();
+            // 只在匹配 Konami 序列时阻止默认行为(防止方向键滚动页面)
+            if (key === konamiCode[konamiIndex]) {
+                e.preventDefault();
                 konamiIndex++;
+                console.log(`[Konami] ${konamiIndex}/${konamiCode.length}: ${key}`);
                 if (konamiIndex === konamiCode.length) {
+                    console.log('[Konami] 触发!');
                     this.activateKonamiCode();
                     konamiIndex = 0;
                 }
             } else {
-                konamiIndex = 0;
+                konamiIndex = (key === konamiCode[0]) ? 1 : 0;
             }
         });
         
-        // 双击标题触发彩蛋(注意:打字机效果会覆盖标题内容,此处监听父容器避免冲突)
+        // 双击顶部大标题触发彩虹模式
+        // 标题在 .top-section-content 内,打字机会改 textContent 但元素不变
         const titleContainer = document.querySelector('.top-section-content');
         if (titleContainer) {
             titleContainer.addEventListener('dblclick', (e) => {
-                // 仅当双击目标为 h2 或其子节点时触发
                 if (e.target.closest('h2')) {
                     this.activateRainbowMode();
                 }
@@ -207,7 +212,8 @@ class InteractiveEffects {
     }
     
     activateKonamiCode() {
-        this.showFloatingMessage('🎮 Konami Code 激活！');
+        // 成就解锁弹窗
+        this.showAchievementPopup('🎮 隐藏成就解锁', 'Konami Code 大师', '你发现了经典的魂斗罗秘籍!');
         
         // 让整个页面旋转一圈
         document.body.style.transition = 'transform 2s';
@@ -224,6 +230,49 @@ class InteractiveEffects {
                 this.createFirework();
             }, i * 200);
         }
+    }
+    
+    // 成就解锁弹窗(二次元游戏风格)
+    showAchievementPopup(title, name, desc) {
+        const popup = document.createElement('div');
+        popup.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            background: linear-gradient(135deg, rgba(46,46,58,0.97), rgba(106,90,205,0.97));
+            border: 2px solid #ff69b4;
+            border-radius: 16px;
+            padding: 24px 36px;
+            z-index: 99999;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255,105,180,0.6), 0 0 80px rgba(106,90,205,0.4);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(10px);
+            max-width: 320px;
+        `;
+        popup.innerHTML = `
+            <div style="font-size: 2.5rem; margin-bottom: 8px;">🏆</div>
+            <div style="font-size: 0.8rem; color: #ff69b4; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 6px;">${title}</div>
+            <div style="font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; text-shadow: 0 0 12px rgba(255,105,180,0.6);">${name}</div>
+            <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.4;">${desc}</div>
+        `;
+        document.body.appendChild(popup);
+        
+        // 弹出动画
+        requestAnimationFrame(() => {
+            popup.style.opacity = '1';
+            popup.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+        
+        // 3秒后消失
+        setTimeout(() => {
+            popup.style.opacity = '0';
+            popup.style.transform = 'translate(-50%, -60%) scale(0.8)';
+            setTimeout(() => popup.remove(), 400);
+        }, 3000);
     }
     
     createFirework() {
@@ -272,8 +321,8 @@ class InteractiveEffects {
 }
 
 // 添加动画样式
-const style = document.createElement('style');
-style.textContent = `
+const interactiveStyle = document.createElement('style');
+interactiveStyle.textContent = `
     @keyframes shake {
         0%, 100% { transform: translateX(0); }
         25% { transform: translateX(-10px); }
@@ -295,9 +344,11 @@ style.textContent = `
         }
     }
 `;
-document.head.appendChild(style);
+document.head.appendChild(interactiveStyle);
 
-// 初始化
-document.addEventListener('DOMContentLoaded', () => {
+// 初始化(defer 脚本在 DOMContentLoaded 前执行,需判断 readyState)
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => new InteractiveEffects());
+} else {
     new InteractiveEffects();
-});
+}

@@ -46,21 +46,34 @@ class MusicPlayer {
                 backdrop-filter: blur(10px);
                 user-select: none;
             ">
-                <button id="music-toggle" style="
-                    background: white;
-                    border: none;
-                    width: 40px;
-                    height: 40px;
+                <div id="music-disc" style="
+                    width: 44px;
+                    height: 44px;
                     border-radius: 50%;
-                    cursor: pointer;
+                    background: radial-gradient(circle at center, #2e2e3a 30%, #6a5acd 32%, #ff69b4 100%);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    transition: all 0.3s ease;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 0 0 2px rgba(255,255,255,0.15);
+                    cursor: pointer;
+                    transition: transform 0.3s ease;
                 ">
-                    <i class="bi bi-play-fill" style="font-size: 20px; color: #6a5acd;"></i>
-                </button>
+                    <button id="music-toggle" style="
+                        background: rgba(255,255,255,0.9);
+                        border: none;
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 50%;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                    ">
+                        <i class="bi bi-play-fill" style="font-size: 16px; color: #6a5acd;"></i>
+                    </button>
+                </div>
                 <div id="track-info" style="
                     display: flex;
                     flex-direction: column;
@@ -279,11 +292,15 @@ class MusicPlayer {
     startVisualizer() {
         const player = document.getElementById('music-player');
         player.style.animation = 'musicPulse 1s ease-in-out infinite';
+        const disc = document.getElementById('music-disc');
+        if (disc) disc.style.animation = 'discSpin 3s linear infinite';
     }
     
     stopVisualizer() {
         const player = document.getElementById('music-player');
         player.style.animation = 'none';
+        const disc = document.getElementById('music-disc');
+        if (disc) disc.style.animation = 'none';
     }
 }
 
@@ -307,6 +324,10 @@ style.textContent = `
     #music-next:hover {
         background: rgba(255,255,255,0.5);
         transform: scale(1.1);
+    }
+    @keyframes discSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
     }
 `;
 document.head.appendChild(style);

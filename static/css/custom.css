@@ -194,13 +194,21 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .anime-badge {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
-    padding: 5px 10px;
+    padding: 5px 12px;
     border-radius: 20px;
     font-size: 0.8rem;
     margin-right: 5px;
     display: inline-block;
+    box-shadow: 0 2px 8px rgba(106, 90, 205, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.anime-badge:hover {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 4px 14px rgba(255, 105, 180, 0.5), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 
 .hobby-card-head {
@@ -933,4 +941,404 @@ body.dark-mode #quest-board .form-control {
     height: auto;
     position: relative;
     z-index: 0;
+}
+
+/* ============================================
+   随笔覆盖层样式
+   ============================================ */
+
+.essay-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    animation: essayFadeIn 0.3s ease;
+}
+
+@keyframes essayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.essay-overlay-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--dark-color), #1a1a2e);
+    border-bottom: 2px solid var(--primary-color);
+    flex-shrink: 0;
+}
+
+.essay-overlay-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.essay-overlay-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 8px;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+}
+.essay-overlay-close:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.essay-overlay-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background: var(--light-color);
+}
+
+/* 左侧目录 */
+.essay-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(0,0,0,0.08);
+    overflow-y: auto;
+    padding: 12px 0;
+    background: rgba(255,255,255,0.6);
+}
+
+.essay-cat-item {
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #333;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.essay-cat-item:hover {
+    background: rgba(106, 90, 205, 0.08);
+    color: var(--primary-color);
+}
+.essay-cat-item.active {
+    background: linear-gradient(135deg, rgba(106,90,205,0.15), rgba(255,105,180,0.1));
+    color: var(--primary-color);
+    border-left: 3px solid var(--primary-color);
+}
+
+.essay-cat-group {
+    margin-top: 4px;
+}
+
+.essay-cat-header {
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #555;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s;
+}
+.essay-cat-header:hover {
+    background: rgba(106, 90, 205, 0.06);
+}
+.essay-cat-count {
+    font-size: 0.75rem;
+    color: #999;
+    font-weight: 400;
+}
+.essay-cat-arrow {
+    font-size: 0.75rem;
+    transition: transform 0.2s;
+}
+
+.essay-cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.essay-cat-essay {
+    padding: 8px 28px;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.85rem;
+    transition: background 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+}
+.essay-cat-essay:hover {
+    background: rgba(255, 105, 180, 0.06);
+    color: var(--secondary-color);
+}
+.essay-cat-essay.active {
+    background: rgba(255, 105, 180, 0.1);
+    color: var(--secondary-color);
+    border-left-color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* 右侧内容区 */
+.essay-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 48px;
+}
+
+.essay-empty {
+    text-align: center;
+    color: #999;
+    padding: 60px 0;
+    font-size: 1.1rem;
+}
+
+/* 列表视图 */
+.essay-list-view {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.essay-list-item {
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(106,90,205,0.04), rgba(255,105,180,0.04));
+    border: 1px solid rgba(106,90,205,0.12);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.essay-list-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(106,90,205,0.12);
+    border-color: rgba(106,90,205,0.3);
+}
+
+.essay-list-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2e2e3a;
+    margin-bottom: 6px;
+}
+
+.essay-list-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 8px;
+}
+.essay-list-cat {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.essay-list-excerpt {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* 文章视图 */
+.essay-article {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.essay-back-btn {
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0 0 16px;
+    transition: color 0.2s;
+}
+.essay-back-btn:hover {
+    color: var(--secondary-color);
+}
+
+.essay-article-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2e2e3a;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.essay-article-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 16px;
+}
+
+.essay-article-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+}
+.essay-article-body h1,
+.essay-article-body h2,
+.essay-article-body h3 {
+    color: var(--primary-color);
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+.essay-article-body h1 { font-size: 1.5rem; }
+.essay-article-body h2 { font-size: 1.3rem; }
+.essay-article-body h3 { font-size: 1.1rem; }
+.essay-article-body p { margin-bottom: 1em; }
+.essay-article-body blockquote {
+    border-left: 4px solid var(--secondary-color);
+    padding: 8px 16px;
+    margin: 1em 0;
+    background: rgba(255,105,180,0.05);
+    color: #555;
+    border-radius: 0 8px 8px 0;
+}
+.essay-article-body code {
+    background: rgba(106,90,205,0.1);
+    color: var(--primary-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+.essay-article-body pre {
+    background: #2e2e3a;
+    color: #e5e7eb;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 1em 0;
+}
+.essay-article-body pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+.essay-article-body img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 1em 0;
+}
+.essay-article-body a {
+    color: var(--primary-color);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(106,90,205,0.4);
+}
+.essay-article-body a:hover {
+    color: var(--secondary-color);
+}
+.essay-article-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0;
+}
+.essay-article-body th,
+.essay-article-body td {
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 8px 12px;
+}
+.essay-article-body th {
+    background: rgba(106,90,205,0.08);
+    font-weight: 700;
+}
+
+/* 夜间模式 */
+body.dark-mode .essay-overlay-body {
+    background: #0f172a;
+}
+body.dark-mode .essay-sidebar {
+    background: rgba(15,23,42,0.8);
+    border-right-color: rgba(255,255,255,0.08);
+}
+body.dark-mode .essay-cat-item,
+body.dark-mode .essay-cat-header {
+    color: #cbd5e1;
+}
+body.dark-mode .essay-cat-essay {
+    color: #94a3b8;
+}
+body.dark-mode .essay-list-item {
+    background: linear-gradient(135deg, rgba(167,139,250,0.06), rgba(251,113,133,0.06));
+    border-color: rgba(167,139,250,0.15);
+}
+body.dark-mode .essay-list-title {
+    color: #e5e7eb;
+}
+body.dark-mode .essay-article-title {
+    color: #e5e7eb;
+}
+body.dark-mode .essay-article-body {
+    color: #cbd5e1;
+}
+body.dark-mode .essay-article-body h1,
+body.dark-mode .essay-article-body h2,
+body.dark-mode .essay-article-body h3 {
+    color: #c4b5fd;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .essay-sidebar {
+        width: 180px;
+    }
+    .essay-content {
+        padding: 20px 16px;
+    }
+}
+
+/* 随笔章节目录(左侧) */
+.essay-toc-title {
+    padding: 10px 20px 6px;
+    font-size: 0.8rem;
+    color: #999;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.essay-toc-item {
+    padding: 7px 20px;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.85rem;
+    transition: background 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+    line-height: 1.4;
+}
+.essay-toc-item:hover {
+    background: rgba(106, 90, 205, 0.06);
+    color: var(--primary-color);
+}
+.essay-toc-item.active {
+    background: rgba(106, 90, 205, 0.1);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    font-weight: 600;
+}
+/* 缩进层级 */
+.essay-toc-level-h1 { padding-left: 20px; font-weight: 600; }
+.essay-toc-level-h2 { padding-left: 32px; }
+.essay-toc-level-h3 { padding-left: 44px; font-size: 0.8rem; }
+
+/* 夜间模式 */
+body.dark-mode .essay-toc-title { color: #64748b; }
+body.dark-mode .essay-toc-item { color: #94a3b8; }
+body.dark-mode .essay-toc-item:hover {
+    background: rgba(167, 139, 250, 0.08);
+    color: #c4b5fd;
+}
+body.dark-mode .essay-toc-item.active {
+    background: rgba(167, 139, 250, 0.12);
+    color: #c4b5fd;
+    border-left-color: #c4b5fd;
 }

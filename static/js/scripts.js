@@ -2,6 +2,7 @@ const content_dir = 'contents/pages/';
 const config_file = 'contents/config.yml';
 const outreach_file = 'contents/outreach.yml';
 const talks_file = 'contents/talks.yml';
+const essays_file = 'contents/essays.yml';
 const page_files = ['home', 'research', 'anime', 'publications', 'contact'];
 
 const safeTypeset = (elements) => {
@@ -546,6 +547,383 @@ function loadTalks() {
         });
 }
 
+// ==================== 随笔模块 ====================
+// 随笔数据(全局缓存)
+let essaysData = [];
+
+// 分类配置(添加新分类时只需在此追加一行)
+const essayCategories = [
+    { key: 'physics',    label: '物理',   icon: 'bi-atom' },
+    { key: 'code',       label: '代码',   icon: 'bi-code-slash' },
+    { key: 'literature', label: '文学',   icon: 'bi-book' },
+    { key: 'philosophy', label: '哲学',   icon: 'bi-lightbulb' },
+    { key: 'other',      label: '其他',   icon: 'bi-stars' }
+];
+
+// 从 yml 的 date 字段提取 YYYY-MM-DD 字符串
+// js-yaml 会把 YYYY-MM-DD 解析为 Date 对象,需兼容处理
+const formatDate = (dateVal) => {
+    if (!dateVal) return '';
+    if (dateVal instanceof Date) {
+        const y = dateVal.getFullYear();
+        const m = String(dateVal.getMonth() + 1).padStart(2, '0');
+        const d = String(dateVal.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+    return String(dateVal).slice(0, 10);
+};
+
+// 加载随笔数据
+function loadEssays() {
+    fetch(essays_file, { cache: 'no-store' })
+        .then(r => r.text())
+        .then(text => {
+            const yml = jsyaml.load(text);
+            essaysData = (yml && yml.items) ? yml.items : [];
+            renderEssaysPreview();
+        })
+        .catch(err => {
+            console.error('随笔加载失败:', err);
+            essaysData = [];
+            renderEssaysPreview();
+        });
+}
+
+// 渲染研究页底部的随笔预览(最新3条,只显示标题)
+function renderEssaysPreview() {
+    const mount = document.getElementById('essays-preview');
+    if (!mount) return;
+    if (!essaysData.length) {
+        mount.innerHTML = '<li class="text-muted">暂无随笔</li>';
+        return;
+    }
+    // 按日期降序,取前3条
+    const sorted = [...essaysData].sort((a, b) => formatDate(b.date).localeCompare(formatDate(a.date)));
+    const recent = sorted.slice(0, 3);
+    mount.innerHTML = '';
+    recent.forEach(it => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#';
+        a.textContent = it.title;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            openEssayViewer(it);
+        });
+        li.appendChild(a);
+        mount.appendChild(li);
+    });
+
+    // 绑定"进入随笔空间"按钮
+    const enterBtn = document.getElementById('essays-enter-btn');
+    if (enterBtn) {
+        enterBtn.addEventListener('click', () => openEssayViewer());
+    }
+}
+
+// 打开随笔覆盖层
+function openEssayViewer(directEssay) {
+    // 如果已存在则先移除
+    const existing = document.getElementById('essay-overlay');
+    if (existing) existing.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'essay-overlay';
+    overlay.className = 'essay-overlay';
+    overlay.innerHTML = `
+        <div class="essay-overlay-header">
+            <span class="essay-overlay-title">📖 随笔空间</span>
+            <button class="essay-overlay-close" aria-label="关闭">×</button>
+        </div>
+        <div class="essay-overlay-body">
+            <div class="essay-sidebar" id="essay-sidebar"></div>
+            <div class="essay-content" id="essay-content"></div>
+        </div>
+    `;
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+
+    // 渲染侧栏
+    renderEssaySidebar();
+
+    // 关闭事件
+    const closeBtn = overlay.querySelector('.essay-overlay-close');
+    closeBtn.addEventListener('click', closeEssayViewer);
+    // 点击背景关闭(内容区不关闭)
+    overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeEssayViewer();
+    });
+    // ESC 关闭
+    const escHandler = (e) => {
+        if (e.key === 'Escape') {
+            closeEssayViewer();
+            document.removeEventListener('keydown', escHandler);
+        }
+    };
+    document.addEventListener('keydown', escHandler);
+
+    // 如果指定了直接打开某篇
+    if (directEssay) {
+        renderEssayContent(directEssay);
+    } else {
+        renderEssayList('all');
+    }
+}
+
+// 关闭覆盖层
+function closeEssayViewer() {
+    const overlay = document.getElementById('essay-overlay');
+    if (overlay) overlay.remove();
+    document.body.style.overflow = '';
+}
+
+// 渲染侧栏(分类目录,可折叠)
+function renderEssaySidebar() {
+    const sidebar = document.getElementById('essay-sidebar');
+    if (!sidebar) return;
+
+    // "全部"按钮
+    const allBtn = document.createElement('div');
+    allBtn.className = 'essay-cat-item active';
+    allBtn.dataset.cat = 'all';
+    allBtn.innerHTML = '<i class="bi bi-grid"></i> 全部';
+    allBtn.addEventListener('click', () => {
+        document.querySelectorAll('.essay-cat-item').forEach(el => el.classList.remove('active'));
+        allBtn.classList.add('active');
+        renderEssayList('all');
+    });
+    sidebar.appendChild(allBtn);
+
+    // 各分类(可折叠)
+    essayCategories.forEach(cat => {
+        const count = essaysData.filter(e => e.category === cat.key).length;
+        if (count === 0) return; // 无内容的分类不显示
+
+        const catDiv = document.createElement('div');
+        catDiv.className = 'essay-cat-group';
+        catDiv.innerHTML = `
+            <div class="essay-cat-header" data-cat="${cat.key}">
+                <span><i class="bi ${cat.icon}"></i> ${cat.label} <span class="essay-cat-count">(${count})</span></span>
+                <i class="bi bi-chevron-down essay-cat-arrow"></i>
+            </div>
+            <ul class="essay-cat-list" style="display:none;">
+            </ul>
+        `;
+
+        // 折叠/展开
+        const header = catDiv.querySelector('.essay-cat-header');
+        const list = catDiv.querySelector('.essay-cat-list');
+        const arrow = catDiv.querySelector('.essay-cat-arrow');
+        header.addEventListener('click', () => {
+            const isHidden = list.style.display === 'none';
+            list.style.display = isHidden ? 'block' : 'none';
+            arrow.classList.toggle('bi-chevron-down');
+            arrow.classList.toggle('bi-chevron-right');
+        });
+
+        // 该分类下的随笔条目
+        essaysData.filter(e => e.category === cat.key).forEach(essay => {
+            const li = document.createElement('li');
+            li.className = 'essay-cat-essay';
+            li.textContent = essay.title;
+            li.addEventListener('click', () => {
+                document.querySelectorAll('.essay-cat-item, .essay-cat-essay').forEach(el => el.classList.remove('active'));
+                li.classList.add('active');
+                renderEssayContent(essay);
+            });
+            list.appendChild(li);
+        });
+
+        sidebar.appendChild(catDiv);
+    });
+}
+
+// 渲染随笔列表(右侧主区域)
+function renderEssayList(cat) {
+    const content = document.getElementById('essay-content');
+    if (!content) return;
+
+    const items = cat === 'all' ? essaysData : essaysData.filter(e => e.category === cat);
+    const sorted = [...items].sort((a, b) => formatDate(b.date).localeCompare(formatDate(a.date)));
+
+    if (!sorted.length) {
+        content.innerHTML = '<p class="essay-empty">暂无随笔</p>';
+        return;
+    }
+
+    content.innerHTML = '<div class="essay-list-view"></div>';
+    const listView = content.querySelector('.essay-list-view');
+
+    sorted.forEach(essay => {
+        const catInfo = essayCategories.find(c => c.key === essay.category);
+        const item = document.createElement('div');
+        item.className = 'essay-list-item';
+        item.innerHTML = `
+            <div class="essay-list-title">${escapeHtml(essay.title)}</div>
+            <div class="essay-list-meta">
+                ${essay.date ? `<span>${formatDate(essay.date)}</span>` : ''}
+                ${catInfo ? `<span class="essay-list-cat"><i class="bi ${catInfo.icon}"></i> ${catInfo.label}</span>` : ''}
+            </div>
+            ${essay.excerpt ? `<div class="essay-list-excerpt">${escapeHtml(essay.excerpt)}</div>` : ''}
+        `;
+        item.addEventListener('click', () => renderEssayContent(essay));
+        listView.appendChild(item);
+    });
+}
+
+// 渲染单篇随笔内容(右侧)
+function renderEssayContent(essay) {
+    const content = document.getElementById('essay-content');
+    if (!content) return;
+
+    // 显示加载中
+    content.innerHTML = `
+        <div class="essay-article">
+            <button class="essay-back-btn"><i class="bi bi-arrow-left"></i> 返回列表</button>
+            <h1 class="essay-article-title">${escapeHtml(essay.title)}</h1>
+            <div class="essay-article-meta">
+                ${essay.date ? `<span><i class="bi bi-calendar3"></i> ${formatDate(essay.date)}</span>` : ''}
+            </div>
+            <hr>
+            <div class="essay-article-body" id="essay-article-body"><p class="text-muted">加载中…</p></div>
+        </div>
+    `;
+
+    // 返回按钮
+    content.querySelector('.essay-back-btn').addEventListener('click', () => {
+        const activeCat = document.querySelector('.essay-cat-item.active');
+        renderEssayList(activeCat ? activeCat.dataset.cat : 'all');
+    });
+
+    // 加载 MD 文件并渲染
+    if (essay.file) {
+        fetch(essay.file, { cache: 'no-store' })
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.text();
+            })
+            .then(text => {
+                const body = document.getElementById('essay-article-body');
+                if (window.marked) {
+                    body.innerHTML = window.marked.parse(text, { mangle: false, headerIds: false });
+                } else {
+                    body.innerHTML = `<pre>${escapeHtml(text)}</pre>`;
+                }
+                // 给标题加 id 用于跳转
+                body.querySelectorAll('h1, h2, h3').forEach((h, i) => {
+                    h.id = 'essay-sec-' + i;
+                });
+                // 渲染 MathJax 公式
+                safeTypeset([body]);
+                // 左侧目录切换为文章章节目录
+                renderEssayToc(body);
+            })
+            .catch(err => {
+                document.getElementById('essay-article-body').innerHTML =
+                    `<p class="text-danger"><i class="bi bi-exclamation-triangle"></i> 文件加载失败: ${escapeHtml(err.message)}</p>`;
+            });
+    } else {
+        document.getElementById('essay-article-body').innerHTML = '<p class="text-muted">无文件内容</p>';
+    }
+}
+
+// 左侧目录切换为文章章节目录
+function renderEssayToc(body) {
+    const sidebar = document.getElementById('essay-sidebar');
+    if (!sidebar) return;
+
+    // 提取标题
+    const headings = body.querySelectorAll('h1, h2, h3');
+    if (!headings.length) return;
+
+    // 保存原始目录,返回时恢复
+    if (!sidebar.dataset.savedHtml) {
+        sidebar.dataset.savedHtml = sidebar.innerHTML;
+    }
+
+    sidebar.innerHTML = '';
+
+    // 返回按钮
+    const backBtn = document.createElement('div');
+    backBtn.className = 'essay-cat-item';
+    backBtn.innerHTML = '<i class="bi bi-arrow-left"></i> 返回列表';
+    backBtn.style.borderLeft = '3px solid var(--secondary-color)';
+    backBtn.addEventListener('click', () => {
+        // 恢复原始目录
+        if (sidebar.dataset.savedHtml) {
+            sidebar.innerHTML = sidebar.dataset.savedHtml;
+            delete sidebar.dataset.savedHtml;
+            // 重新绑定分类点击事件
+            bindSidebarEvents();
+        }
+        // 返回列表
+        const activeCat = document.querySelector('.essay-cat-item.active');
+        renderEssayList(activeCat ? activeCat.dataset.cat : 'all');
+    });
+    sidebar.appendChild(backBtn);
+
+    // 章节标题
+    const tocTitle = document.createElement('div');
+    tocTitle.className = 'essay-toc-title';
+    tocTitle.textContent = '📑 目录';
+    sidebar.appendChild(tocTitle);
+
+    // 章节列表
+    headings.forEach((h, i) => {
+        const item = document.createElement('div');
+        item.className = 'essay-toc-item essay-toc-level-' + h.tagName.toLowerCase();
+        item.textContent = h.textContent;
+        item.addEventListener('click', () => {
+            h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // 高亮当前
+            sidebar.querySelectorAll('.essay-toc-item').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
+        });
+        sidebar.appendChild(item);
+    });
+}
+
+// 重新绑定侧栏分类事件(恢复目录后调用)
+function bindSidebarEvents() {
+    const sidebar = document.getElementById('essay-sidebar');
+    if (!sidebar) return;
+
+    // "全部"按钮
+    const allBtn = sidebar.querySelector('.essay-cat-item[data-cat="all"]');
+    if (allBtn) {
+        allBtn.addEventListener('click', () => {
+            sidebar.querySelectorAll('.essay-cat-item').forEach(el => el.classList.remove('active'));
+            allBtn.classList.add('active');
+            renderEssayList('all');
+        });
+    }
+
+    // 分类折叠
+    sidebar.querySelectorAll('.essay-cat-header').forEach(header => {
+        const list = header.nextElementSibling;
+        const arrow = header.querySelector('.essay-cat-arrow');
+        if (!list || !arrow) return;
+        header.addEventListener('click', () => {
+            const isHidden = list.style.display === 'none';
+            list.style.display = isHidden ? 'block' : 'none';
+            arrow.classList.toggle('bi-chevron-down');
+            arrow.classList.toggle('bi-chevron-right');
+        });
+    });
+
+    // 随笔条目点击
+    sidebar.querySelectorAll('.essay-cat-essay').forEach(li => {
+        li.addEventListener('click', () => {
+            sidebar.querySelectorAll('.essay-cat-item, .essay-cat-essay').forEach(el => el.classList.remove('active'));
+            li.classList.add('active');
+            // 找到对应的 essay 数据
+            const title = li.textContent;
+            const essay = essaysData.find(e => e.title === title);
+            if (essay) renderEssayContent(essay);
+        });
+    });
+}
+
 function initSidebar() {
     const box = document.getElementById('quick-sidebar');
     const header = document.getElementById('qs-header');
@@ -630,4 +1008,5 @@ window.addEventListener('DOMContentLoaded', async () => {
     initSidebar();
     loadOutreach();
     loadTalks();
+    loadEssays();
 });

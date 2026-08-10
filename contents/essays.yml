@@ -1,0 +1,21 @@
+# 随笔条目配置
+# 添加新随笔只需 3 步:
+#   1. 把 .md 文件放入 static/essays/ 目录
+#   2. 在 items 下加一条记录(照着模板复制)
+#   3. 刷新页面
+#
+# 添加新分类:在 static/js/scripts.js 的 essayCategories 数组里加一行
+#
+# Fields:
+#   title:    标题
+#   date:     日期 (YYYY-MM-DD)
+#   category: 分类 (physics|code|literature|philosophy|other)
+#   file:     文件路径 (如 static/essays/xxx.md)
+#   excerpt:  摘要(可选)
+
+items:
+  - title: "欢迎来到随笔空间"
+    date: 2026-08-10
+    category: other
+    file: static/essays/welcome.md
+    excerpt: 这是一个测试随笔,展示随笔空间的功能
