@@ -813,6 +813,10 @@ function renderEssayContent(essay) {
                 body.querySelectorAll('h1, h2, h3').forEach((h, i) => {
                     h.id = 'essay-sec-' + i;
                 });
+                // 代码高亮:marked 渲染后手动调用 hljs
+                body.querySelectorAll('pre code').forEach(block => {
+                    if (window.hljs) window.hljs.highlightElement(block);
+                });
                 // 渲染 MathJax 公式
                 safeTypeset([body]);
                 // 左侧目录切换为文章章节目录
