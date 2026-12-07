@@ -58,16 +58,20 @@ async function loadPageFragments() {
 function initNavbar() {
     const navLinks = document.querySelectorAll('#navbarResponsive .nav-link');
     const pages = document.querySelectorAll('.page');
+    const header = document.querySelector('.site-header');
+    const backToTop = document.querySelector('.back-to-top');
+    const headerObserver = new IntersectionObserver(([entry]) => {
+        backToTop.hidden = entry.isIntersecting;
+    });
+    headerObserver.observe(header);
+    backToTop.addEventListener('click', () => {
+        header.querySelector('[aria-current="page"]').focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    });
     function showCurrentPage() {
         const [hash, room] = window.location.hash.slice(1).split('/');
         const name = page_files.includes(hash) ? hash : 'home';
         document.body.dataset.page = name;
-        document.body.dataset.room = name === 'anime' ? room || '' : '';
-        document.querySelectorAll('[data-room-panel]').forEach(panel => { panel.hidden = name !== 'anime' || panel.dataset.roomPanel !== room; });
-        document.querySelectorAll('.room-doors a').forEach(link => {
-            if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-        });
         pages.forEach(page => page.classList.toggle('active', page.id === name + '-page'));
         navLinks.forEach(link => {
             const active = link.hash === '#' + name;
@@ -1008,7 +1012,21 @@ window.addEventListener('DOMContentLoaded', async () => {
     });
 
     await loadPageFragments();
-    initCastle();
+    const player = document.getElementById('culture-audio');
+    if (player) {
+        const status = document.getElementById('track-status');
+        player.addEventListener('error', () => { status.textContent = '这首歌曲暂时无法播放。'; });
+        document.querySelectorAll('[data-track]').forEach(button => {
+            button.addEventListener('click', () => {
+                if (player.getAttribute('src') !== button.dataset.track) player.src = button.dataset.track;
+                player.hidden = false;
+                status.textContent = button.textContent;
+                player.play().catch(error => {
+                    if (error.name !== 'AbortError') status.textContent = '请使用播放器重试。';
+                });
+            });
+        });
+    }
     initNavbar();
     initConfig();
     initPublicationSection();
@@ -1017,59 +1035,3 @@ window.addEventListener('DOMContentLoaded', async () => {
     loadTalks();
     loadEssays();
 });
-function initCastle() {
-    const castle = document.getElementById('anime-page');
-    if (!castle) return;
-    const key = 'moyu-castle-quest-v1';
-    let journal = {};
-    try { journal = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-    const tower = castle.querySelector('#align-stars');
-    const ending = castle.querySelector('#tower-ending');
-    const progress = castle.querySelector('#quest-progress');
-    function update() {
-        const ready = journal.ticket && journal.melody;
-        tower.disabled = !ready;
-        tower.hidden = Boolean(journal.finished);
-        ending.hidden = !journal.finished;
-        progress.textContent = journal.finished ? '星图已复原 · 暮星城堡通关' :
-            ready ? '两条线索已集齐，可以前往观星塔。' :
-            journal.ticket ? '票根已收好。纸上的音符似乎来自酒馆。' :
-            journal.melody ? '旋律已记下。守门人指了指放映厅的方向。' : '旅途手记 · 待寻旧票根与三音旋律';
-        if (journal.ticket) castle.querySelector('[data-clue="ticket"]').textContent = '旧票根上印着三颗星';
-    }
-    function save() {
-        try { localStorage.setItem(key, JSON.stringify(journal)); } catch {}
-        update();
-    }
-    castle.querySelector('[data-clue="ticket"]').addEventListener('click', () => {
-        journal.ticket = true;
-        save();
-    });
-    let audio;
-    castle.querySelector('[data-clue="melody"]').addEventListener('click', () => {
-        journal.melody = true;
-        save();
-        if (!window.AudioContext) return;
-        audio ||= new AudioContext();
-        audio.resume().then(() => {
-            [392, 494, 587].forEach((frequency, index) => {
-                const note = audio.createOscillator(), gain = audio.createGain();
-                const start = audio.currentTime + index * 0.32;
-                note.frequency.value = frequency;
-                gain.gain.setValueAtTime(0.001, start);
-                gain.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48);
-                note.connect(gain).connect(audio.destination);
-                note.start(start);
-                note.stop(start + 0.5);
-            });
-        }).catch(() => {});
-    });
-    tower.addEventListener('click', () => {
-        if (!journal.ticket || !journal.melody) return;
-        journal.finished = true;
-        save();
-        ending.scrollIntoView({block:'center'});
-    });
-    update();
-}

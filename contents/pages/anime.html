@@ -1,60 +1,31 @@
 <section id="anime-page" class="page">
     <div class="container px-5">
-        <header class="castle-entry">
-            <h2>暮星城堡</h2>
-            <p>我的动画收藏、私人歌单，以及一场可以通关的小冒险。</p>
-        </header>
-        <nav class="room-doors" aria-label="城堡地点">
-            <a href="#anime/cinema"><strong>放映厅</strong><small>看番与创作</small></a>
-            <a href="#anime/tavern"><strong>吟游酒馆</strong><small>听音乐</small></a>
-            <a href="#anime/tower"><strong>观星塔</strong><small>解谜通关</small></a>
-            <a href="#contact/board"><strong>委托所</strong><small>给我写信</small></a>
-        </nav>
-        <p id="quest-progress" role="status" aria-live="polite"></p>
-        <div data-room-panel="cinema">
-            <h3>放映厅</h3>
+        <h2>影音手记</h2>
+        <div class="culture-spread">
+            <section><h3>片单</h3>
             <ul class="screen-program">
                 <li><div><small>在看 · 评分 8.6</small><a href="https://www.bilibili.com/bangumi/play/ss6038">风灵玉秀 II ↗</a></div><p>画面惊艳，国风奇幻氛围拉满。</p></li>
                 <li><div><small>重温 · 评分 9.0</small><a href="https://www.bilibili.com/bangumi/play/ss48852">关于我转生变成史莱姆这件事 ↗</a></div><p>设定轻松治愈，世界观扩展有趣。</p></li>
                 <li><div><small>想补 · 期待值 8.8</small><a href="https://www.bilibili.com/video/BV1VV411e7Wr/">丹特丽安的书架 · 剪辑 ↗</a></div><p>文学气息浓厚，设定独特。</p></li>
             </ul>
-            <button type="button" class="quest-action" data-clue="ticket">翻开座椅上的旧票根</button>
-            <h4>二次元创作</h4><p>植物大战僵尸 · 三国杀 · 动漫剪辑</p>
-<div class="screen-stats">
-<h3><i class="bi bi-star-fill"></i> 我的B站数据</h3>
-<div align="center">
-<img alt="B站数据" src="static/assets/img/Muse.png" class="screen-print"/>
-</div>
-<div class="mt-3">
-<p>
+            </section>
+            <section><h3>歌单</h3>
+                <ul class="track-list">
+                    <li><button type="button" data-track="static/assets/music/Sou,いすぼくろ,ウォルピスカーター - 神のまにまに.mp3">神のまにまに</button><small>Sou / いすぼくろ / ウォルピスカーター</small></li>
+                    <li><button type="button" data-track="static/assets/music/ヨルシカ - 老人と海.mp3">老人と海</button><small>ヨルシカ</small></li>
+                    <li><button type="button" data-track="static/assets/music/歌愛ユキ,ゆこぴ - 強風オールバック.mp3">強風オールバック</button><small>歌愛ユキ / ゆこぴ</small></li>
+                </ul>
+                <audio id="culture-audio" controls hidden preload="none" aria-label="歌单播放器"></audio>
+                <p id="track-status" role="status"></p>
+            </section>
+        </div>
+        <aside class="culture-foot"><div><h3>二次元创作</h3><p>植物大战僵尸 · 三国杀 · 动漫剪辑</p></div>
+            <div><h3><a href="https://space.bilibili.com/251781364">我的 B 站 ↗</a></h3>
 <a href="https://space.bilibili.com/251781364" target="_blank">
 <img alt="B站粉丝" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Frelation%2Fstat%3Fvmid%3D251781364&amp;query=data.follower&amp;label=粉丝&amp;color=804e3f&amp;logo=bilibili&amp;logoColor=white&amp;style=flat"/>
-</a>
-<a href="https://space.bilibili.com/251781364" target="_blank">
+</a><a href="https://space.bilibili.com/251781364" target="_blank">
 <img alt="获赞数" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Fweb-interface%2Fcard%3Fmid%3D251781364&amp;query=data.like_num&amp;label=获赞&amp;color=786442&amp;style=flat"/>
-</a>
-</p>
-</div>
-</div>
-        </div>
-        <div data-room-panel="tavern">
-            <h3>吟游酒馆</h3>
-            <ol class="tavern-set">
-                <li><strong>神のまにまに</strong><span>Sou / いすぼくろ / ウォルピスカーター</span></li>
-                <li><strong>老人と海</strong><span>ヨルシカ</span></li>
-                <li><strong>強風オールバック</strong><span>歌愛ユキ / ゆこぴ</span></li>
-            </ol>
-            <p>点左下角的 ♫ 打开播放器。</p>
-            <button type="button" class="quest-action" data-clue="melody">听吟游诗人的三音短曲</button>
-        </div>
-<div data-room-panel="tower">
-<h3>观星塔</h3><p>集齐票根和旋律后，在这里点亮星图。</p>
-<button class="quest-action" id="align-stars" type="button">按票根与旋律补全星图</button>
-<figure hidden="" id="tower-ending">
-<img alt="从观星塔的拱窗俯望山下亮着灯的小屋" src="static/assets/img/observatory.webp"/>
-<figcaption>星图合拢。从塔上向下望，你认出了来时窗边的那盏灯。</figcaption>
-<a href="#home">沿着灯光回家 →</a>
-</figure>
-</div>
+</a>            </div>
+        </aside>
     </div>
 </section>
