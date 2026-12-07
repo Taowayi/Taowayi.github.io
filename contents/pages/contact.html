@@ -1,43 +1,16 @@
 <section id="contact-page" class="page">
     <div class="container px-5">
-        <h2><i class="bi bi-journal-bookmark-fill"></i> 冒险者联络站</h2>
-
-        <div class="row">
-            <div class="col-md-6">
-                <div class="anime-card h-100">
-                    <h3>🏰 学术塔</h3>
-                    <p><i class="bi bi-envelope"></i> <strong>魔法信使:</strong> 保密</p>
-                    <p><i class="bi bi-geo-alt-fill"></i> <strong>据点:</strong> 物理学院, YZU</p>
-
-                    <h4 class="mt-4">🔬 联合任务募集</h4>
-                    <p>欢迎以下方向的研究者组成队伍：</p>
-                    <ul>
-                        <li>中子星状态方程</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <div class="anime-card h-100">
-                    <h3>🎌 二次元酒馆</h3>
-                    <p><i class="bi bi-twitter"></i> <strong>冒险日志:</strong> 暂无</p>
-                    <p><i class="bi bi-play-btn-fill"></i> <strong>传送门:</strong> <a href="https://space.bilibili.com/251781364" target="_blank" rel="noopener noreferrer">Bilibili 主页</a></p>
-                    <p><i class="bi bi-discord"></i> <strong>小队频道:</strong> 暂未开放</p>
-
-                    <h4 class="mt-4">🎪 集会出没</h4>
-                    <p>以下集会可以捕捉到野生 Moyu：</p>
-                    <ul>
-                        <li>Comiket (夏/冬)</li>
-                        <li>中国国际动漫节</li>
-                        <li>各大漫展</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="anime-card mt-4" id="quest-board">
-            <h3>📜 委托留言板</h3>
-            <p class="text-muted mb-3">有事找我？填下表，信使会将委托送达工会邮箱。</p>
+        <h2>联系</h2>
+        <div class="letter-layout">
+            <aside class="letter-address">
+                <h3>写给末玉</h3>
+                <p>扬州大学物理科学与技术学院</p>
+                <p>欢迎来信交流中子星状态方程，也可以聊聊动画、音乐和漫展。</p>
+                <a href="https://space.bilibili.com/251781364">我的 Bilibili 主页 ↗</a>
+            </aside>
+            <div id="quest-board">
+                <h3>委托留言板</h3>
+                <p>填好后会打开邮件草稿，你可以检查内容再发送。</p>
             <form id="quest-form" action="mailto:contact@example.com" method="post" enctype="text/plain">
                 <!-- Honeypot 反垃圾字段(对用户隐藏,机器人会填写) -->
                 <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
@@ -45,11 +18,11 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="name" class="form-label">冒险者名号</label>
+                        <label for="name" class="form-label">你的称呼</label>
                         <input type="text" class="form-control" id="name" name="name" placeholder="例：路过的勇者" required>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">魔法信标 (邮箱)</label>
+                        <label for="email" class="form-label">回复邮箱</label>
                         <input type="email" class="form-control" id="email" name="email" placeholder="例：hero@tavern.com" required>
                     </div>
                 </div>
@@ -59,11 +32,12 @@
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <button type="submit" class="btn btn-primary" id="quest-submit-btn">
-                        <i class="bi bi-send-fill"></i> 提交委托
+                        <i class="bi bi-send-fill"></i> 打开邮件草稿
                     </button>
                     <span id="quest-feedback" class="small" role="status" aria-live="polite" style="display:none;"></span>
                 </div>
             </form>
+        </div>
         </div>
     </div>
 </section>

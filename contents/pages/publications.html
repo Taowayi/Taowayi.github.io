@@ -6,6 +6,17 @@
                 <i class="bi bi-link-45deg"></i> 我的 INSPIRE 主页
             </a>
         </div>
+        <div class="anime-card">
+            <h3>论文与预印本</h3>
+            <div class="d-flex align-items-center justify-content-start mb-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="sort-controls">
+                    <button class="btn btn-outline-primary" id="sort-latest">按最新</button>
+                    <button class="btn btn-outline-primary" id="sort-cited">按引用</button>
+                </div>
+            </div>
+            <ul id="pub-list" class="mb-0"></ul>
+            <div id="pub-hint" class="text-muted mt-2" style="font-size:.95rem;">正在从 INSPIRE 加载数据…</div>
+        </div>
         <div class="row g-3 mb-3">
             <div class="col-md-4">
                 <div class="kpi-card">
@@ -40,17 +51,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="anime-card">
-            <h3>期刊论文</h3>
-            <div class="d-flex align-items-center justify-content-start mb-2">
-                <div class="btn-group btn-group-sm" role="group" aria-label="sort-controls">
-                    <button class="btn btn-outline-primary" id="sort-latest">按最新</button>
-                    <button class="btn btn-outline-primary" id="sort-cited">按引用</button>
-                </div>
-            </div>
-            <ul id="pub-list" class="mb-0"></ul>
-            <div id="pub-hint" class="text-muted mt-2" style="font-size:.95rem;">正在从 INSPIRE 加载数据…</div>
         </div>
         
         <div class="anime-card">

@@ -250,7 +250,8 @@ class MusicPlayer {
     createRestoreButton() {
         const btn = document.createElement('button');
         btn.id = 'music-restore';
-        btn.innerHTML = '<i class="bi bi-music-note-beamed"></i>';
+        btn.textContent = '♫';
+        btn.setAttribute('aria-label', '打开音乐播放器');
         btn.style.cssText = `
             position: fixed;
             bottom: 20px;
@@ -344,7 +345,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('music-restore')) {
         const btn = document.createElement('button');
         btn.id = 'music-restore';
-        btn.innerHTML = '<i class="bi bi-music-note-beamed"></i>';
+        btn.textContent = '♫';
+        btn.setAttribute('aria-label', '打开音乐播放器');
         btn.style.cssText = `
             position: fixed;
             bottom: 20px;

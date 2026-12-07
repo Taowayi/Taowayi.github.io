@@ -56,25 +56,30 @@ async function loadPageFragments() {
 }
 
 function initNavbar() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-            const targetId = link.getAttribute('href').substring(1);
-            const targetPage = document.getElementById(targetId + '-page');
-            if (targetPage) {
-                targetPage.classList.add('active');
-            }
-            window.scrollTo(0, 0);
+    const navLinks = document.querySelectorAll('#navbarResponsive .nav-link');
+    const pages = document.querySelectorAll('.page');
+    function showCurrentPage() {
+        const [hash, room] = window.location.hash.slice(1).split('/');
+        const name = page_files.includes(hash) ? hash : 'home';
+        document.body.dataset.page = name;
+        document.body.dataset.room = name === 'anime' ? room || '' : '';
+        document.querySelectorAll('[data-room-panel]').forEach(panel => { panel.hidden = name !== 'anime' || panel.dataset.roomPanel !== room; });
+        document.querySelectorAll('.room-doors a').forEach(link => {
+            if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
         });
-    });
-
-    const homePage = document.getElementById('home-page');
-    if (homePage) {
-        homePage.classList.add('active');
+        pages.forEach(page => page.classList.toggle('active', page.id === name + '-page'));
+        navLinks.forEach(link => {
+            const active = link.hash === '#' + name;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+        if (name === 'contact' && room === 'board') document.getElementById('quest-board')?.scrollIntoView();
+        else window.scrollTo(0, 0);
     }
+    window.addEventListener('hashchange', showCurrentPage);
+    showCurrentPage();
 }
 
 function initConfig() {
@@ -116,12 +121,15 @@ function initPublicationSection() {
     const apiUrl = `https://inspirehep.net/api/literature?q=authors.recid:${authorRecid}&size=200`;
     const CACHE_KEY = 'inspireCache_v1';
     const cached = (() => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { return null; } })();
+    const displayLimit = 5;
+    let sortMode = 'latest';
     let items = [];
 
-    const monthPad = (m) => {
-        if (!m) return '';
-        return String(m).padStart(2, '0');
-    };
+    // Publisher-confirmed dates for records that may lack a full INSPIRE imprint.
+    const apsDates = new Map([
+        ['10.1103/x9fk-ykm1', '2026-02-11'],
+        ['10.1103/physrevd.111.103019', '2025-05-09'],
+    ]);
 
     const getJournalAbbrev = (title) => {
         if (!title) return '';
@@ -167,57 +175,57 @@ function initPublicationSection() {
                 .trim();
             return text ? `$${text}$` : m;
         });
-        const pubInfo = (meta.publication_info && meta.publication_info[0]) ? meta.publication_info[0] : {};
-        // 日期提取:已发表用出版日期,未发表用 arXiv 时间
-        // 月份缺失时用 earliest_date 的月份补全,确保同年多篇论文能按月份排序
+        const publications = meta.publication_info || [];
+        const pubInfo = publications.find(p => p.journal_title || p.journal_title_abbrev) || publications[0] || {};
         const earliest = meta.earliest_date || '';
-        const hasPubInfo = pubInfo.year || pubInfo.month;
-        const year = hasPubInfo ? (pubInfo.year || earliest.slice(0, 4)) : (earliest ? earliest.slice(0, 4) : '');
-        const month = hasPubInfo
-            ? (pubInfo.month ? monthPad(pubInfo.month) : (earliest ? earliest.slice(5, 7) : ''))
-            : (earliest ? earliest.slice(5, 7) : '');
-        const yearMonth = (year && month) ? `${year}-${month}` : (year || '');
+        const doiDate = (meta.dois || []).map(d => apsDates.get(String(d.value).toLowerCase())).find(Boolean);
+        const imprintDate = (meta.imprints || []).map(i => i.date).find(date =>
+            /^\d{4}-\d{2}/.test(date) && (!pubInfo.year || date.slice(0, 4) === String(pubInfo.year))
+        );
+        const journalDate = [pubInfo.year, pubInfo.month && String(pubInfo.month).padStart(2, '0')]
+            .filter(Boolean).join('-');
+        const journalTitle = pubInfo.journal_title || pubInfo.journal_title_abbrev || '';
+        const published = Boolean(doiDate || journalTitle || pubInfo.year || pubInfo.artid);
+        const isPreprint = !published && Boolean(meta.arxiv_eprints?.length ||
+            meta.preprint_date || meta.document_type?.includes('preprint'));
+        const date = isPreprint ? (meta.preprint_date || earliest) : (doiDate || imprintDate || journalDate);
+        const year = date.slice(0, 4);
+        const yearMonth = date.slice(0, 7);
         const cite = typeof meta.citation_count === 'number' ? meta.citation_count : 0;
         const link = meta.links && meta.links[0] && meta.links[0].value ? meta.links[0].value : (meta.urls && meta.urls[0] && meta.urls[0].value ? meta.urls[0].value : undefined);
-        const journalTitle = pubInfo.journal_title || (pubInfo.journal_title_abbrev || '');
-        const docTypes = Array.isArray(meta.document_type) ? meta.document_type.map(dt => String(dt).toLowerCase()) : [];
-        const hasArXiv = Array.isArray(meta.arxiv_eprints) ? meta.arxiv_eprints.length > 0 : false;
-        const refereed = !!meta.refereed;
-        const isPreprint = !refereed && (docTypes.includes('preprint') || (hasArXiv && !journalTitle));
         const journalShort = isPreprint ? 'Preprint' : getJournalAbbrev(journalTitle);
-        return { title, year, yearMonth, cite, link, journalShort };
+        return { title, year, yearMonth, date, cite, link, journalShort };
     };
 
-    const renderFromItems = (mode = 'latest') => {
+    const renderFromItems = (mode = sortMode) => {
+        sortMode = mode;
         if (!pubListEl) return;
         pubListEl.innerHTML = '';
         const sorted = [...items];
         if (mode === 'cited') {
             sorted.sort((a, b) => b.cite - a.cite);
         } else {
-            // 按最新排序:用 yearMonth(年-月)字符串比较,同年同月再按引用数降序
-            sorted.sort((a, b) => {
-                const am = String(a.yearMonth || a.year || '0000');
-                const bm = String(b.yearMonth || b.year || '0000');
-                if (am !== bm) return bm.localeCompare(am);
-                return b.cite - a.cite;
-            });
+            sorted.sort((a, b) => b.date.localeCompare(a.date) || b.cite - a.cite);
         }
 
-        sorted.forEach(it => {
+        sorted.slice(0, displayLimit).forEach(it => {
             const li = document.createElement('li');
-            const ym = it.yearMonth ? ` (${it.yearMonth})` : (it.year ? ` (${it.year})` : '');
-            const j = it.journalShort ? ` · [${it.journalShort}]` : '';
-            // XSS 防护:论文标题来自外部 API,必须转义后再注入
-            // 标题中可能含 $...$(MathJax),需保留 $ 符号但转义 HTML
-            li.innerHTML = `${escapeHtml(it.title)}${ym}${j} — 引用 ${it.cite}`;
+            const when = document.createElement('time');
+            when.textContent = it.yearMonth || '—';
+            const entry = document.createElement('div');
+            entry.textContent = it.title;
+            const details = document.createElement('span');
+            details.className = 'pub-meta';
+            details.textContent = [it.journalShort, `引用 ${it.cite}`].filter(Boolean).join(' · ');
+            entry.appendChild(details);
+            li.append(when, entry);
             if (it.link) {
                 const a = document.createElement('a');
                 a.href = it.link;
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
                 a.textContent = ' [链接]';
-                li.appendChild(a);
+                details.appendChild(a);
             }
             pubListEl.appendChild(li);
         });
@@ -274,7 +282,7 @@ function initPublicationSection() {
             trendBox.title = latestYears.length ? latestYears.map((y, i) => `${y}:${byYear[i] || 0}`).join(' | ') : '无趋势数据';
         }
 
-        if (hintEl) hintEl.textContent = `已加载 ${total} 篇文献（数据源：INSPIRE${cached ? ' · 本地缓存' : ''}）`;
+        if (hintEl) hintEl.textContent = `${total > displayLimit ? `显示前 ${displayLimit} 篇，共` : '已加载'} ${total} 篇文献（数据源：INSPIRE${cached ? ' · 本地缓存' : ''}）`;
         if (toastEl && toastText) {
             toastText.textContent = `已加载 ${total} 篇文献 / 引用总数 ${citations}`;
             toastEl.style.display = 'block';
@@ -365,12 +373,15 @@ function initPublicationSection() {
         applyBannerTheme();
     };
 
+    if (btnLatest) btnLatest.addEventListener('click', () => renderFromItems('latest'));
+    if (btnCited) btnCited.addEventListener('click', () => renderFromItems('cited'));
+
     const loadRemoteData = async () => {
         try {
             // 显示 loading skeleton(若有缓存则先渲染缓存)
             if (cached && Array.isArray(cached.records)) {
                 items = cached.records.map(normalizeRecord);
-                renderFromItems('latest');
+                renderFromItems();
                 updateStats();
             } else if (hintEl) {
                 hintEl.innerHTML = '<i class="bi bi-arrow-clockwise"></i> 正在从 INSPIRE 加载数据…';
@@ -383,7 +394,7 @@ function initPublicationSection() {
             const data = await resp.json();
             const records = (data.hits && data.hits.hits) ? data.hits.hits : [];
             items = records.map(normalizeRecord);
-            renderFromItems('latest');
+            renderFromItems();
             updateStats();
 
             try {
@@ -391,8 +402,7 @@ function initPublicationSection() {
                 localStorage.setItem(CACHE_KEY, JSON.stringify({ etag, timestamp: Date.now(), records }));
             } catch {}
 
-            if (btnLatest) btnLatest.addEventListener('click', () => renderFromItems('latest'));
-            if (btnCited) btnCited.addEventListener('click', () => renderFromItems('cited'));
+
         } catch (err) {
             if (cached && Array.isArray(cached.records)) {
                 if (hintEl) hintEl.innerHTML = `<i class="bi bi-exclamation-triangle"></i> INSPIRE 校验失败,已使用本地缓存:${escapeHtml(err.message)}`;
@@ -418,7 +428,7 @@ function initQuestBoard() {
     // ★ 邮箱隐藏：拆成三段，源码看不出完整地址
     //    替换为你自己的邮箱：prefix + at + domain
     // ★ 邮箱隐藏：Base64 编码，源码看不出真实字符
-    var mailParts = { a: 'MTM2MjA4MTA2NQ==', b: 'QA==', c: 'cXEuY29t' };
+    var mailParts = { a: 'ZHgxMjAyNTAwNjI=', b: 'QA==', c: 'c3R1Lnl6dS5lZHUuY24=' };
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -426,7 +436,7 @@ function initQuestBoard() {
         var honeypot = form.querySelector('input[name="website"]');
         if (honeypot && honeypot.value) {
             feedback.style.display = 'block';
-            feedback.style.color = '#fb7185';
+            feedback.style.color = 'var(--accent)';
             feedback.textContent = '提交失败,请稍后重试。';
             return;
         }
@@ -435,7 +445,7 @@ function initQuestBoard() {
         var message = document.getElementById('message').value.trim();
         if (!name || !email || !message) {
             feedback.style.display = 'block';
-            feedback.style.color = '#fb7185';
+            feedback.style.color = 'var(--accent)';
             feedback.textContent = '请填完所有委托信息再提交。';
             return;
         }
@@ -444,7 +454,7 @@ function initQuestBoard() {
         var body = encodeURIComponent('冒险者: ' + name + '\n信标: ' + email + '\n\n委托内容:\n' + message);
         window.location.href = 'mailto:' + realMail + '?subject=' + subject + '&body=' + body;
         feedback.style.display = 'block';
-        feedback.style.color = '#34d399';
+        feedback.style.color = 'var(--ink)';
         feedback.textContent = '正在打开魔法信使…';
     });
 }
@@ -987,14 +997,6 @@ function initSidebar() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            offset: 74,
-        });
-    }
-
     const navbarToggler = document.body.querySelector('.navbar-toggler');
     const responsiveNavItems = [].slice.call(document.querySelectorAll('#navbarResponsive .nav-link'));
     responsiveNavItems.map(function (responsiveNavItem) {
@@ -1006,6 +1008,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     });
 
     await loadPageFragments();
+    initCastle();
     initNavbar();
     initConfig();
     initPublicationSection();
@@ -1014,3 +1017,59 @@ window.addEventListener('DOMContentLoaded', async () => {
     loadTalks();
     loadEssays();
 });
+function initCastle() {
+    const castle = document.getElementById('anime-page');
+    if (!castle) return;
+    const key = 'moyu-castle-quest-v1';
+    let journal = {};
+    try { journal = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+    const tower = castle.querySelector('#align-stars');
+    const ending = castle.querySelector('#tower-ending');
+    const progress = castle.querySelector('#quest-progress');
+    function update() {
+        const ready = journal.ticket && journal.melody;
+        tower.disabled = !ready;
+        tower.hidden = Boolean(journal.finished);
+        ending.hidden = !journal.finished;
+        progress.textContent = journal.finished ? '星图已复原 · 暮星城堡通关' :
+            ready ? '两条线索已集齐，可以前往观星塔。' :
+            journal.ticket ? '票根已收好。纸上的音符似乎来自酒馆。' :
+            journal.melody ? '旋律已记下。守门人指了指放映厅的方向。' : '旅途手记 · 待寻旧票根与三音旋律';
+        if (journal.ticket) castle.querySelector('[data-clue="ticket"]').textContent = '旧票根上印着三颗星';
+    }
+    function save() {
+        try { localStorage.setItem(key, JSON.stringify(journal)); } catch {}
+        update();
+    }
+    castle.querySelector('[data-clue="ticket"]').addEventListener('click', () => {
+        journal.ticket = true;
+        save();
+    });
+    let audio;
+    castle.querySelector('[data-clue="melody"]').addEventListener('click', () => {
+        journal.melody = true;
+        save();
+        if (!window.AudioContext) return;
+        audio ||= new AudioContext();
+        audio.resume().then(() => {
+            [392, 494, 587].forEach((frequency, index) => {
+                const note = audio.createOscillator(), gain = audio.createGain();
+                const start = audio.currentTime + index * 0.32;
+                note.frequency.value = frequency;
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.exponentialRampToValueAtTime(0.12, start + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48);
+                note.connect(gain).connect(audio.destination);
+                note.start(start);
+                note.stop(start + 0.5);
+            });
+        }).catch(() => {});
+    });
+    tower.addEventListener('click', () => {
+        if (!journal.ticket || !journal.melody) return;
+        journal.finished = true;
+        save();
+        ending.scrollIntoView({block:'center'});
+    });
+    update();
+}
