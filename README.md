@@ -66,6 +66,8 @@ python -m http.server 8000 --bind 127.0.0.1
 
 访问 [本地首页](http://127.0.0.1:8000/) 或 [本地相册目录](http://127.0.0.1:8000/#anime/albums)。页面通过 HTTP 加载内容片段和 YAML 文件，预览结束后按 Ctrl+C 停止服务。
 
+修改 `magazine.css` 或 `scripts.js` 后，在 `index.html` 中找到对应文件，把链接末尾的 `?v=...` 换成本次更新的新标记，例如本次发布日期和序号。这样再次访问时浏览器会请求新版资源。
+
 发布前用 `git status` 确认改动和新增文件。把照片、音乐或 Markdown 正文与引用它们的页面或 YAML 一起提交，推送到 GitHub Pages 使用的发布分支即可。
 
 ## 许可
