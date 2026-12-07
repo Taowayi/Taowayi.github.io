@@ -1,145 +1,73 @@
-![License](https://img.shields.io/github/license/Taowayi/Taowayi.github.io)
+# 末玉 Moyu · 个人主页
 
-# Moyu's Personal Homepage | 末玉的个人主页
+这里是我的研究、论文、随笔和影音记录。[访问主页](https://taowayi.github.io/)
 
-## 预览 | Preview
-访问主页：[https://taowayi.github.io](https://taowayi.github.io)
+## 改内容时打开哪个文件
 
-## 介绍 | Introduction
+| 想改什么 | 文件和位置 |
+| --- | --- |
+| 首页简介、教育经历、研究兴趣、近期爱好 | [home.html](contents/pages/home.html)。新增教育或访学经历时，在 `study-history` 的列表里复制一条 `<li>`，修改时间、学校和项目。 |
+| 首页封面 | 在 [图片目录](static/assets/img/) 放入照片，修改 [home.html](contents/pages/home.html) 中 `cover-photo` 里的 `src` 和图片说明 `alt`。首页封面与相册封面分别设置。 |
+| 研究方向、关键词和合作介绍 | [research.html](contents/pages/research.html) |
+| 论文页栏目与统计卡片 | [publications.html](contents/pages/publications.html)。论文数据的来源和显示数量见下文。 |
+| 片单、歌单、相册和 B 站链接 | [anime.html](contents/pages/anime.html)。添加一部作品或一首歌时，复制对应列表中的一条 `<li>`；音乐放入 [音乐目录](static/assets/music/)，把按钮的 `data-track` 改为新文件路径。 |
+| 联系页介绍、平台链接、委托留言板文案 | [contact.html](contents/pages/contact.html)。换收件邮箱时，在 [scripts.js](static/js/scripts.js) 的 `initQuestBoard` 中更新 `mailParts` 的三段 Base64 编码，分别对应用户名、@ 和域名。默认邮箱、Gmail 和复制地址共用这个收件人。Base64 可解码。 |
+| 导航、页脚、访问计数器、浏览器标题、分享预览 | [index.html](index.html)。浏览器标题在 `<title>`，分享标题、简介和图片在文件开头的元信息里。 |
+| 配色、深色模式、字体、间距和手机布局 | [magazine.css](static/css/magazine.css)。全站纸色、文字色和强调色在开头的 `:root` 中，深色模式在 `body.dark-mode` 中。 |
 
-这是 **Moyu (末玉)** 的个人主页，展示了我的学术成果、工作经历、获奖情况等信息。
+页面片段会载入同一个 `index.html`。写图片、音乐和文章路径时从仓库根目录起写，例如 `static/assets/img/Claude_YZU.jpg`。文件名的大小写和扩展名要与实际文件一致。
 
-本项目基于开源模板修改而成，原始模板来自 [Yixin Huang 的通用个人主页模板](https://github.com/Yixin0313/personal-homepage-template)，该模板又源自 [Sen Li 的学术主页模板](https://github.com/senli1073/senli1073.github.io)。
+## 加照片或新建子相册
 
-This is **Moyu's** personal homepage, showcasing my academic achievements, work experience, awards, and more.
+打开 [anime.html](contents/pages/anime.html)，找到末尾的 `<template id="album-library">`。这里每个 `<section>` 是一本子相册。
 
-This project is built upon an open-source template, originally from [Yixin Huang's personal homepage template](https://github.com/Yixin0313/personal-homepage-template), which was modified from [Sen Li's academic template](https://github.com/senli1073/senli1073.github.io).
+- **往已有相册加照片**：把图片放入 `static/assets/img/`，在对应相册里追加一行 `<img>`。照片按书写顺序显示，`alt` 用来描述画面。
+- **换相册封面**：把 `data-cover` 从旧图片移到选中的图片上。没有指定时会使用第一张。
+- **新建相册**：在同一个 `<template>` 内追加下面这样的区块，把示例文件名替换成自己的照片。每本相册使用不同的 `id`，它也是相册网址的末段。改显示名称只需要改 `<h3>`。
 
-## 项目结构 | Project Structure
+```html
+<section id="sky-notes">
+    <h3>天空手记</h3>
+    <img data-cover src="static/assets/img/clouds.jpg" alt="傍晚的层云" />
+    <img src="static/assets/img/moon.jpg" alt="楼顶上方的月亮" />
+</section>
+```
 
-本项目包含以下主要板块：
-- **首页 (Home)**: 个人简介、教育背景、研究兴趣与近期爱好
-- **研究领域 (Research)**: 中子星物态方程等研究方向介绍
-- **娱乐 (Anime)**: 二次元爱好、B站数据、动漫清单
-- **发表论文 (Publications)**: 学术成果展示(INSPIRE API 自动同步)、会议报告、科普作品
-- **联系方式 (Contact)**: 联络方式与委托留言板
+影音页展示排在前面的 **两本**，点「更多相册」可以看到全部。想把某一本放到展示位，把它的整个 `<section>` 移到前两位即可。
 
-The project includes the following sections:
-- **Home**: Personal introduction, education, research interests and hobbies
-- **Research**: Research areas such as neutron star equation of state
-- **Anime**: ACG hobbies, Bilibili stats, anime list
-- **Publications**: Academic achievements (auto-synced via INSPIRE API), talks, outreach
-- **Contact**: Contact info and message board
+## 写一篇随笔
 
-## 技术说明 | Technical Details
+1. 在 [static/essays/](static/essays/) 新建 Markdown 文件并写正文，例如 `sky-notes.md`。正文中的一级到三级标题会生成阅读页目录。
+2. 打开 [essays.yml](contents/essays.yml)，在现有的 `items:` 下追加一条，与上一条的缩进对齐。
 
-### 本地开发 | Local Development
+```yaml
+  - title: "关于夜空的一点记录"
+    date: "2026-12-07"
+    category: other
+    file: static/essays/sky-notes.md
+    excerpt: "观测笔记与一些随想。"
+```
 
-由于页面内容通过 `fetch` 动态加载,**不能直接用浏览器打开 `index.html`**(会因 CORS 失败导致内容为空)。需启动本地 HTTP 服务器：
+分类可选 `physics`、`code`、`literature`、`philosophy`、`other`，摘要 `excerpt` 可省略。研究页按日期预览最新三篇，随笔空间列出全部。
+
+## 更新论文、报告和科普作品
+
+- **论文**从 INSPIRE 作者记录自动读取。论文页按所选排序显示前五篇。调整篇数时在 [scripts.js](static/js/scripts.js) 搜索 `displayLimit`，切换作者记录则搜索 `authorRecid`。
+- **会议报告**在 [talks.yml](contents/talks.yml) 的 `items:` 下复制一条，修改 `title`、`event`、`location`、`date`。会议网页用 `link`，讲稿用 `slides`，这两个链接都可省略。
+- **科普作品**目前显示「暂无」。首次添加时，用自己的作品替换 [outreach.yml](contents/outreach.yml) 中的示例条目，然后在 [publications.html](contents/pages/publications.html) 启用带 `id="outreach-list"` 的区块，并移除「暂无」区块。以后只需更新 YAML。
+
+## 本地预览与发布
+
+在有 `index.html` 的仓库目录打开终端，运行：
 
 ```bash
-# Python 3
-python -m http.server 8000
-
-# 或 Node.js (需先 npm i -g serve)
-serve .
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-然后访问 `http://localhost:8000` 预览主页效果。
+访问 [本地首页](http://127.0.0.1:8000/) 或 [本地相册目录](http://127.0.0.1:8000/#anime/albums)。页面通过 HTTP 加载内容片段和 YAML 文件，预览结束后按 Ctrl+C 停止服务。
 
-Since page content is loaded dynamically via `fetch`, **do not open `index.html` directly** (it will fail due to CORS). Start a local HTTP server instead:
+发布前用 `git status` 确认改动和新增文件。把照片、音乐或 Markdown 正文与引用它们的页面或 YAML 一起提交，推送到 GitHub Pages 使用的发布分支即可。
 
-```bash
-# Python 3
-python -m http.server 8000
+## 许可
 
-# Or Node.js (install serve first: npm i -g serve)
-serve .
-```
-
-Then visit `http://localhost:8000` to preview.
-
-### 内容编辑 | Content Editing
-
-页面内容已拆分为 HTML 片段，位于 `contents/pages/` 目录下：
-- `home.html` - 首页内容
-- `research.html` - 研究领域
-- `anime.html` - 近期爱好
-- `publications.html` - 发表论文
-- `contact.html` - 联系方式
-- `config.yml` - 网站配置（标题、版权等）
-
-Page content is now split into HTML fragments under `contents/pages/`:
-- `home.html` - Homepage content
-- `research.html` - Research area
-- `anime.html` - Recent hobbies
-- `publications.html` - Publications
-- `contact.html` - Contact info
-- `config.yml` - Website configuration (title, copyright, etc.)
-
-### 自定义样式 | Customization
-
-- 修改样式：编辑 `static/css/` 目录下的 CSS 文件
-- 替换图片：将新图片放入 `static/assets/img/` 目录
-- 调整脚本：修改 `static/js/scripts.js`
-
-To customize:
-- Modify styles: Edit CSS files in `static/css/`
-- Replace images: Place new images in `static/assets/img/`
-- Adjust scripts: Modify `static/js/scripts.js`
-
-## 快速开始 | Getting Start
-
-### 1. Fork 该仓库 | Fork this repository
-
-如果你想使用此模板创建自己的主页，建议 fork 原始模板仓库：[Yixin Huang 的个人主页模板](https://github.com/Yixin0313/personal-homepage-template)
-
-仓库名称应命名为 `<用户名>.github.io`，这样你的个人网站地址将是 `https://<用户名>.github.io/`。
-
-If you want to use this template to create your own homepage, it's recommended to fork the original template repository: [Yixin Huang's personal homepage template](https://github.com/Yixin0313/personal-homepage-template)
-
-The repository name should be `<username>.github.io`, which will also be your website's URL.
-
-### 2. 编辑页面内容 | Edit page content
-
-(1) 进入你想存放项目的文件夹，并克隆新的仓库 | Go to the folder where you want to store your project, and clone the new repository:
-
-```bash
-git clone https://github.com/<username>/<username>.github.io.git
-```
-
-项目的目录结构如下 | The directory structure is as follows:
-
-```text
-.
-├── contents
-└── static
-    ├── assets
-    │   └── img
-    ├── css
-    └── js
-```
-
-(2) 修改各个板块的内容 | Modify the content of each section, which corresponds to `contents/*.md`.
-
-(3) 调整网站设置 | Adjust the title, copyright information, and other text of the website in `contents/config.yml`
-
-(4) 替换图片 | Replace background image and photo with new ones for your web pages in `static/assets/img/`
-
-(5) 提交更改 | Push it:
-
-```bash
-git commit -am 'init'
-git push
-```
-
-
-### 3. 访问你的网站 | Enjoy
-
-打开浏览器，访问 https://<用户名>.github.io，即可查看你的个人主页
-
-Fire up a browser and go to `https://<username>.github.io`
-
-## License
-
-本项目基于 MIT 许可协议。原始模板版权归 Yixin Huang 所有。
+[MIT License](LICENSE)

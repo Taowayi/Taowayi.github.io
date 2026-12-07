@@ -55,7 +55,118 @@ async function loadPageFragments() {
     }
 }
 
+function initPhotoViewer() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    let lastFocused = null;
+    // 只让「我的B站数据」中的 Muse.png 可点击放大
+    const biliImages = document.querySelectorAll('img[src*="Muse.png"]');
+    biliImages.forEach(img => {
+        img.style.cursor = 'zoom-in';
+        img.setAttribute('role', 'button');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('aria-label', '点击放大图片');
+        img.addEventListener('click', () => openLightbox(img));
+        img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); }
+        });
+    });
+
+    const closeLightbox = () => {
+        if (!lightbox?.classList.contains('active')) return;
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        // 恢复焦点到触发元素
+        if (lastFocused) lastFocused.focus();
+    };
+    const openLightbox = (img) => {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || '预览图片';
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        // 记录触发元素,关闭后恢复焦点
+        lastFocused = document.activeElement;
+        // 焦点移入灯箱
+        lightboxClose?.focus();
+    };
+    if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxClose.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeLightbox(); }
+        });
+    }
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (!e.target.closest('#lightbox-close')) closeLightbox();
+        });
+        // 焦点陷阱:Tab 键循环在灯箱内
+        lightbox.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') { closeLightbox(); return; }
+            if (e.key === 'Tab' && lightboxClose) {
+                e.preventDefault();
+                lightboxClose.focus();
+            }
+        });
+    }
+    document.addEventListener('click', e => {
+        const button = e.target.closest('[data-photo-zoom]');
+        if (button) openLightbox(button.querySelector('img'));
+    });
+    window.addEventListener('hashchange', closeLightbox);
+}
+
+function initAlbums() {
+    const library = document.querySelector('#album-library');
+    if (!library) return () => {};
+    const albums = Array.from(library.content.querySelectorAll('section'));
+    const browser = document.querySelector('#album-browser');
+    const overview = document.querySelector('#culture-overview');
+    function albumCard(album) {
+        const link = document.createElement('a');
+        link.href = '#anime/albums/' + album.id;
+        const chosen = album.querySelector('img[data-cover]') || album.querySelector('img');
+        if (chosen) {
+            const image = chosen.cloneNode();
+            image.alt = '';
+            image.loading = 'lazy';
+            link.append(image);
+        }
+        link.append(album.querySelector('h3').textContent);
+        return link;
+    }
+    document.querySelector('#album-preview').replaceChildren(...albums.slice(0, 2).map(albumCard));
+    return function showAlbums(open, id) {
+        overview.hidden = open;
+        browser.hidden = !open;
+        if (!open) return;
+        const album = albums.find(entry => entry.id === id);
+        const back = document.createElement('a');
+        back.href = album ? '#anime/albums' : '#anime';
+        back.textContent = album ? '← 全部相册' : '← 影音手记';
+        const heading = document.createElement('h2');
+        heading.textContent = album ? album.querySelector('h3').textContent : '全部相册';
+        const grid = document.createElement('div');
+        grid.className = 'album-grid';
+        if (album) {
+            for (const photo of album.querySelectorAll('img')) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.photoZoom = '';
+                button.setAttribute('aria-label', '放大图片：' + photo.alt);
+                button.append(photo.cloneNode());
+                grid.append(button);
+            }
+        } else {
+            grid.append(...albums.map(albumCard));
+        }
+        browser.replaceChildren(back, heading, grid);
+    };
+}
+
 function initNavbar() {
+    const showAlbums = initAlbums();
     const navLinks = document.querySelectorAll('#navbarResponsive .nav-link');
     const pages = document.querySelectorAll('.page');
     const header = document.querySelector('.site-header');
@@ -69,9 +180,10 @@ function initNavbar() {
         window.scrollTo({ top: 0, behavior: 'instant' });
     });
     function showCurrentPage() {
-        const [hash, room] = window.location.hash.slice(1).split('/');
+        const [hash, room, albumId] = window.location.hash.slice(1).split('/');
         const name = page_files.includes(hash) ? hash : 'home';
         document.body.dataset.page = name;
+        showAlbums(name === 'anime' && room === 'albums', albumId);
         pages.forEach(page => page.classList.toggle('active', page.id === name + '-page'));
         navLinks.forEach(link => {
             const active = link.hash === '#' + name;
@@ -116,9 +228,6 @@ function initPublicationSection() {
     const btnCited = document.getElementById('sort-cited');
     const avatarImg = document.querySelector('#avatar img');
     const bannerImg = document.querySelector('.top-section .banner-img');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
     const toastEl = document.getElementById('load-toast');
     const toastText = document.getElementById('load-toast-text');
     const authorRecid = 2867836;
@@ -306,59 +415,6 @@ function initPublicationSection() {
     };
 
     const bindMediaInteractions = () => {
-        let lastFocused = null;
-        // 只让「我的B站数据」中的 Muse.png 可点击放大
-        const biliImages = document.querySelectorAll('img[src*="Muse.png"]');
-        biliImages.forEach(img => {
-            img.style.cursor = 'zoom-in';
-            img.setAttribute('role', 'button');
-            img.setAttribute('tabindex', '0');
-            img.setAttribute('aria-label', '点击放大图片');
-            img.addEventListener('click', () => openLightbox(img));
-            img.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); }
-            });
-        });
-
-        const closeLightbox = () => {
-            if (!lightbox) return;
-            lightbox.classList.remove('active');
-            lightbox.setAttribute('aria-hidden', 'true');
-            // 恢复焦点到触发元素
-            if (lastFocused) lastFocused.focus();
-        };
-        const openLightbox = (img) => {
-            if (!lightbox || !lightboxImg) return;
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt || '预览图片';
-            lightbox.classList.add('active');
-            lightbox.setAttribute('aria-hidden', 'false');
-            // 记录触发元素,关闭后恢复焦点
-            lastFocused = document.activeElement;
-            // 焦点移入灯箱
-            setTimeout(() => { if (lightboxClose) lightboxClose.focus(); }, 50);
-        };
-        if (lightboxClose) {
-            lightboxClose.addEventListener('click', closeLightbox);
-            lightboxClose.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeLightbox(); }
-            });
-        }
-        if (lightbox) {
-            lightbox.addEventListener('click', (e) => {
-                if (e.target === lightbox) closeLightbox();
-            });
-            // 焦点陷阱:Tab 键循环在灯箱内
-            lightbox.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') { closeLightbox(); return; }
-                if (e.key === 'Tab' && lightboxClose) {
-                    e.preventDefault();
-                    lightboxClose.focus();
-                }
-            });
-        }
-        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-
         if (avatarImg) {
             avatarImg.addEventListener('click', () => {
                 document.body.classList.toggle('dark-mode');
@@ -433,6 +489,16 @@ function initQuestBoard() {
     //    替换为你自己的邮箱：prefix + at + domain
     // ★ 邮箱隐藏：Base64 编码，源码看不出真实字符
     var mailParts = { a: 'ZHgxMjAyNTAwNjI=', b: 'QA==', c: 'c3R1Lnl6dS5lZHUuY24=' };
+    const recipient = atob(mailParts.a) + atob(mailParts.b) + atob(mailParts.c);
+    form.querySelectorAll('button').forEach(button => { button.disabled = false; });
+    document.getElementById('copy-recipient').addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(recipient);
+            feedback.textContent = '收件地址已复制，可以粘贴到常用邮箱里写信。';
+        } catch {
+            window.prompt('请手动复制收件地址', recipient);
+        }
+    });
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -453,13 +519,17 @@ function initQuestBoard() {
             feedback.textContent = '请填完所有委托信息再提交。';
             return;
         }
-        var realMail = atob(mailParts.a) + atob(mailParts.b) + atob(mailParts.c);
         var subject = encodeURIComponent('【工会委托】来自 ' + name);
         var body = encodeURIComponent('冒险者: ' + name + '\n信标: ' + email + '\n\n委托内容:\n' + message);
-        window.location.href = 'mailto:' + realMail + '?subject=' + subject + '&body=' + body;
-        feedback.style.display = 'block';
         feedback.style.color = 'var(--ink)';
-        feedback.textContent = '正在打开魔法信使…';
+        if (e.submitter?.value === 'gmail') {
+            window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(recipient)
+                + '&su=' + subject + '&body=' + body, '_blank', 'noopener,noreferrer');
+            feedback.textContent = '请在 Gmail 中检查草稿并发送。如果新标签页未打开，可以复制收件地址。';
+        } else {
+            feedback.textContent = '如果没有弹出草稿，请选择 Gmail 网页版，或复制收件地址到常用邮箱。';
+            window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+        }
     });
 }
 
@@ -646,7 +716,7 @@ function openEssayViewer(directEssay) {
     overlay.className = 'essay-overlay';
     overlay.innerHTML = `
         <div class="essay-overlay-header">
-            <span class="essay-overlay-title">📖 随笔空间</span>
+            <span class="essay-overlay-title">随笔空间</span>
             <button class="essay-overlay-close" aria-label="关闭">×</button>
         </div>
         <div class="essay-overlay-body">
@@ -805,8 +875,11 @@ function renderEssayContent(essay) {
 
     // 返回按钮
     content.querySelector('.essay-back-btn').addEventListener('click', () => {
-        const activeCat = document.querySelector('.essay-cat-item.active');
-        renderEssayList(activeCat ? activeCat.dataset.cat : 'all');
+        const sidebar = document.getElementById('essay-sidebar');
+        sidebar.replaceChildren();
+        delete sidebar.dataset.savedHtml;
+        renderEssaySidebar();
+        renderEssayList('all');
     });
 
     // 加载 MD 文件并渲染
@@ -865,7 +938,6 @@ function renderEssayToc(body) {
     const backBtn = document.createElement('div');
     backBtn.className = 'essay-cat-item';
     backBtn.innerHTML = '<i class="bi bi-arrow-left"></i> 返回列表';
-    backBtn.style.borderLeft = '3px solid var(--secondary-color)';
     backBtn.addEventListener('click', () => {
         // 恢复原始目录
         if (sidebar.dataset.savedHtml) {
@@ -883,7 +955,7 @@ function renderEssayToc(body) {
     // 章节标题
     const tocTitle = document.createElement('div');
     tocTitle.className = 'essay-toc-title';
-    tocTitle.textContent = '📑 目录';
+    tocTitle.textContent = '文章目录';
     sidebar.appendChild(tocTitle);
 
     // 章节列表
@@ -1027,6 +1099,7 @@ window.addEventListener('DOMContentLoaded', async () => {
             });
         });
     }
+    initPhotoViewer();
     initNavbar();
     initConfig();
     initPublicationSection();

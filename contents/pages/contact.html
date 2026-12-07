@@ -6,12 +6,16 @@
                 <h3>写给末玉</h3>
                 <p>扬州大学物理科学与技术学院</p>
                 <p>欢迎来信交流中子星状态方程，也可以聊聊动画、音乐和漫展。</p>
-                <a href="https://space.bilibili.com/251781364">我的 Bilibili 主页 ↗</a>
+                <ul class="letter-links">
+                    <li><a href="https://inspirehep.net/authors/2867836"><span>学术档案</span> INSPIRE ↗</a></li>
+                    <li><a href="https://github.com/Taowayi"><span>代码与项目</span> GitHub ↗</a></li>
+                    <li><a href="https://space.bilibili.com/251781364"><span>影音动态</span> Bilibili ↗</a></li>
+                </ul>
             </aside>
             <div id="quest-board">
                 <h3>委托留言板</h3>
-                <p>填好后会打开邮件草稿，你可以检查内容再发送。</p>
-            <form id="quest-form" action="mailto:contact@example.com" method="post" enctype="text/plain">
+                <p>填好后选择写信方式，再到邮箱里确认发送。</p>
+            <form id="quest-form" method="post">
                 <!-- Honeypot 反垃圾字段(对用户隐藏,机器人会填写) -->
                 <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
                     <label>请勿填写此字段:<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -30,12 +34,14 @@
                     <label for="message" class="form-label">委托内容</label>
                     <textarea class="form-control" id="message" name="message" rows="4" placeholder="写下你想传达的信息…" required></textarea>
                 </div>
-                <div class="d-flex align-items-center gap-3">
-                    <button type="submit" class="btn btn-primary" id="quest-submit-btn">
-                        <i class="bi bi-send-fill"></i> 打开邮件草稿
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <button type="submit" class="btn btn-primary" id="quest-submit-btn" disabled>
+                        <i class="bi bi-send-fill"></i> 用默认邮箱写信
                     </button>
-                    <span id="quest-feedback" class="small" role="status" aria-live="polite" style="display:none;"></span>
+                    <button type="submit" class="btn btn-outline-secondary" value="gmail" disabled>用 Gmail 网页版写信</button>
+                    <button type="button" class="btn btn-link" id="copy-recipient" disabled>复制收件地址</button>
                 </div>
+                <p id="quest-feedback" class="small mt-2" role="status" aria-live="polite"></p>
             </form>
         </div>
         </div>

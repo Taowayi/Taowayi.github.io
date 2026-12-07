@@ -1,5 +1,6 @@
 <section id="anime-page" class="page">
     <div class="container px-5">
+        <div id="culture-overview">
         <h2>影音手记</h2>
         <div class="culture-spread">
             <section><h3>片单</h3>
@@ -19,6 +20,10 @@
                 <p id="track-status" role="status"></p>
             </section>
         </div>
+        <section class="album-section">
+            <div class="album-heading"><h3>相册</h3><a href="#anime/albums">更多相册 →</a></div>
+            <div id="album-preview" class="album-grid"></div>
+        </section>
         <aside class="culture-foot"><div><h3>二次元创作</h3><p>植物大战僵尸 · 三国杀 · 动漫剪辑</p></div>
             <div><h3><a href="https://space.bilibili.com/251781364">我的 B 站 ↗</a></h3>
 <a href="https://space.bilibili.com/251781364" target="_blank">
@@ -27,5 +32,14 @@
 <img alt="获赞数" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Fweb-interface%2Fcard%3Fmid%3D251781364&amp;query=data.like_num&amp;label=获赞&amp;color=786442&amp;style=flat"/>
 </a>            </div>
         </aside>
+        </div>
+        <div id="album-browser" hidden></div>
+        <!-- 按展示顺序添加子相册。每册用 data-cover 标出封面，其余图片按阅读顺序排列。 -->
+        <template id="album-library">
+            <section id="yangzhou-campus">
+                <h3>扬州校园</h3>
+                <img data-cover src="static/assets/img/Claude_YZU.jpg" alt="扬州大学校园上空的积云" />
+            </section>
+        </template>
     </div>
 </section>

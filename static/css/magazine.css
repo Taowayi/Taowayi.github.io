@@ -83,11 +83,19 @@ body footer::before { display:none; }
 }
 :is(#home-page,#research-page,#publications-page) a:not(.castle-path):not(.anime-badge) { color:var(--accent); border-bottom:0; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:.25em; }
 :is(#home-page,#research-page,#publications-page) a:hover { text-shadow:none; text-decoration-color:currentColor; }
-#contact-page > .container { max-width:940px; }
-.letter-layout { display:grid; grid-template-columns:1fr 1.65fr; gap:clamp(24px,6vw,72px); border-block:3px double var(--rule); padding:32px 0; }
-.letter-address { color:var(--soft-ink); line-height:1.8; }
-#contact-page .letter-address h3 { color:var(--accent); }
-#contact-page #quest-board { padding:0 0 0 clamp(20px,4vw,48px); background:transparent; border:0; border-left:1px solid var(--rule); }
+#contact-page > .container { max-width:1050px; }
+.letter-layout { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.5fr); gap:clamp(24px,4vw,54px); border-block:3px double var(--rule); padding:24px 0; }
+.letter-address { background:#25392f; color:#f3eee1; line-height:1.8; padding:clamp(22px,3vw,40px); display:flex; flex-direction:column; }
+#contact-page .letter-address h3 { color:inherit; font:500 2rem var(--book-serif); margin:0 0 12px; }
+.letter-links { list-style:none; margin:auto 0 0; padding:20px 0 0; }
+#contact-page .letter-links a { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:9px 0; color:inherit; text-decoration:none; border-top:1px solid #718076; }
+.letter-links span { font-size:.85rem; }
+#contact-page .letter-links a:hover { text-decoration:underline; }
+#contact-page #quest-board { padding:8px 0; background:transparent; border:0; }
+#contact-page #quest-board h3 { font:600 1.65rem var(--book-serif); }
+#contact-page textarea { min-height:9em; }
+#contact-page #copy-recipient { color:var(--accent); }
+#contact-page button[value="gmail"] { color:var(--ink); border-color:var(--rule); background:var(--paper); }
 #contact-page #quest-board :is(h3,.form-label) { color:var(--ink); }
 #contact-page #quest-board p { color:var(--soft-ink); }
 #contact-page #quest-board .form-control { border:1px solid var(--rule); border-radius:2px; background:var(--paper); color:var(--ink); padding:.65rem .8rem; }
@@ -96,6 +104,7 @@ body footer::before { display:none; }
 #contact-page #quest-submit-btn { background:var(--ink); color:var(--paper); border-radius:2px; padding:.65rem 1rem; }
 @media(max-width:700px) {
     .letter-layout { grid-template-columns:1fr; }
+    .letter-address { order:2; }
     #contact-page #quest-board { border-left:0; border-top:1px solid var(--rule); padding:20px 0 0; }
 }
 .wordmark i { font-weight:400; font-size:.85em; }
@@ -123,3 +132,53 @@ body footer::before { display:none; }
     .mag-cover,.culture-spread,.culture-foot { grid-template-columns:1fr; gap:20px; }
     .cover-type h1 i { display:inline; }
 }
+
+/* Essay index and reading room share the site's paper and ink palette. */
+#essay-overlay { background:var(--paper); color:var(--ink); }
+#essay-overlay .essay-overlay-header {
+    background:var(--paper); border-bottom:3px double var(--ink);
+    padding:14px max(5vw,20px); color:var(--ink);
+}
+#essay-overlay .essay-overlay-title { color:inherit; font:500 clamp(1.6rem,3vw,2.4rem) var(--book-serif); }
+#essay-overlay .essay-overlay-close { color:inherit; min-width:44px; min-height:44px; }
+#essay-overlay .essay-overlay-body { background:var(--paper); padding-inline:max(0px,calc((100vw - 1200px)/2)); min-height:0; }
+#essay-overlay .essay-sidebar { background:transparent; border-color:var(--rule); width:clamp(190px,22vw,265px); padding-top:24px; }
+#essay-overlay .essay-content { min-width:0; padding:clamp(22px,4vw,60px); }
+#essay-overlay :is(.essay-cat-header,.essay-cat-item,.essay-toc-item,.essay-cat-essay,.essay-article-body) { color:var(--ink); }
+#essay-overlay :is(.essay-cat-header,.essay-cat-item,.essay-toc-item,.essay-cat-essay):is(:hover,.active) {
+    background:color-mix(in srgb,var(--ink) 7%,var(--paper)); color:var(--accent); border-left-color:var(--accent);
+}
+#essay-overlay :is(.essay-list-meta,.essay-cat-count,.essay-list-excerpt,.essay-article-meta,.essay-toc-title,.essay-empty) { color:var(--soft-ink); }
+#essay-overlay .essay-list-item {
+    margin:0; padding:22px 0; border:0; border-bottom:1px solid var(--rule); border-radius:0;
+    background:transparent; box-shadow:none; transform:none;
+}
+#essay-overlay .essay-list-title { font:600 clamp(1.45rem,3vw,2rem)/1.4 var(--book-serif); color:var(--ink); }
+#essay-overlay .essay-list-item:hover .essay-list-title { color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
+#essay-overlay .essay-article-title { font:500 clamp(1.9rem,4vw,3rem)/1.35 var(--book-serif); color:var(--ink); }
+#essay-overlay .essay-article-body { line-height:1.9; overflow-wrap:anywhere; }
+#essay-overlay .essay-article-body :is(h1,h2,h3) { font-family:var(--book-serif); color:var(--ink); border:0; padding:0; }
+#essay-overlay :is(.essay-list-cat,.essay-back-btn), #essay-overlay .essay-article-body a { color:var(--accent); border-color:var(--rule); }
+#essay-overlay .essay-article-body :is(blockquote,th,:not(pre)>code) {
+    color:var(--ink); background:color-mix(in srgb,var(--ink) 6%,var(--paper)); border-color:var(--rule);
+}
+#essay-overlay .essay-article-body blockquote { border-left-color:var(--accent); }
+#essay-overlay .essay-article-body td { border-color:var(--rule); }
+#essays-enter-btn { color:var(--ink); background:transparent; border-color:var(--rule); }
+@media(max-width:700px) {
+    #essay-overlay .essay-overlay-body { flex-direction:column; }
+    #essay-overlay .essay-sidebar { width:100%; max-height:24vh; padding:6px 0; border-right:0; border-bottom:1px solid var(--rule); }
+    #essay-overlay .essay-content { padding:18px 5vw 36px; }
+}
+
+.lightbox-overlay.active { cursor:zoom-out; }
+.lightbox-content img { width:auto; height:auto; max-width:90vw; max-height:90vh; object-fit:contain; }
+.album-section { border-top:1px solid var(--rule); padding:22px 0 28px; }
+.album-heading { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
+#anime-page .album-heading h3 { margin:0; }
+.album-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.album-grid a { display:grid; gap:9px; font:600 1.15rem var(--book-serif); text-decoration:none; }
+.album-grid a:hover { text-decoration:underline; }
+.album-grid img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; }
+.album-grid button { padding:0; border:0; background:transparent; cursor:zoom-in; align-self:start; }
+@media(max-width:600px) { .album-grid { grid-template-columns:1fr; gap:18px; } }
