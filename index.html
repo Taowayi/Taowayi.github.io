@@ -4,16 +4,16 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Moyu(末玉)的个人学术主页 - 理论物理研究者,专注中子星物态方程、多信使天文学。二次元爱好者,量子魔法使。" />
+    <meta name="description" content="末玉 (Moyu) 的个人学术主页 — 理论物理研究者，专注中子星状态方程、相对论平均场与核天体物理。" />
     <meta name="author" content="Moyu" />
     <meta name="keywords" content="Moyu,末玉,中子星,状态方程,RMF,多信使天文学,理论物理,Neutron Star,Equation of State" />
     <meta name="robots" content="index, follow" />
     <title>末玉 Moyu · 个人杂志</title>
 
-    <!-- SEO: Open Graph(社交分享预览) -->
+    <!-- SEO: Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="末玉 Moyu · 个人杂志" />
-    <meta property="og:description" content="理论物理研究者,专注中子星物态方程、多信使天文学。二次元爱好者,量子魔法使。" />
+    <meta property="og:description" content="理论物理研究者，专注中子星状态方程、核意面相与多信使天文学。" />
     <meta property="og:url" content="https://taowayi.github.io/" />
     <meta property="og:image" content="https://taowayi.github.io/static/assets/img/ZZZ.jpeg" />
     <meta property="og:locale" content="zh_CN" />
@@ -22,13 +22,13 @@
     <!-- SEO: Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="末玉 Moyu · 个人杂志" />
-    <meta name="twitter:description" content="理论物理研究者,专注中子星物态方程、多信使天文学。" />
+    <meta name="twitter:description" content="理论物理研究者，专注中子星物态方程、多信使天文学。" />
     <meta name="twitter:image" content="https://taowayi.github.io/static/assets/img/ZZZ.jpeg" />
 
-    <!-- SEO: 规范链接 -->
+    <!-- SEO: Canonical -->
     <link rel="canonical" href="https://taowayi.github.io/" />
 
-    <!-- SEO: 结构化数据(Person schema,助力 Google 知识面板) -->
+    <!-- SEO: Structured Data -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -45,7 +45,8 @@
         },
         "sameAs": [
             "https://github.com/Taowayi",
-            "https://space.bilibili.com/251781364"
+            "https://space.bilibili.com/251781364",
+            "https://inspirehep.net/authors/2867836"
         ]
     }
     </script>
@@ -53,90 +54,94 @@
     <!-- Icon -->
     <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
 
-    <!-- Bootstrap icons-->
+    <!-- Bootstrap Icons & Core CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Google fonts-->
-    <link rel="preconnect" href="https://fonts.gstatic.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500;1,600;1,700&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap core CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
 
-    <!-- 代码高亮 highlight.js 主题 -->
-    <link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css" rel="stylesheet" />
+    <!-- Google Fonts: 杂志衬线 (Spectral + Noto Serif SC) + 正文无衬线 (Noto Sans SC) + 二次元全简体标题 (ZCOOL QingKe HuangYou + Fredoka) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet" />
 
-    <!-- Custom CSS -->
-    <link href="static/css/styles.css" rel="stylesheet" />
-    <link href="static/css/main.css" rel="stylesheet" />
-    <link href="static/css/custom.css" rel="stylesheet" />
-    <link href="static/css/magazine.css?v=6c34b82f82" rel="stylesheet" />
+    <!-- Unified Magazine Stylesheet -->
+    <link href="static/css/magazine.css?v=summer4" rel="stylesheet" />
 
-    <!-- JavaScript -->
-    <script defer src="static/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- 特效脚本(defer 保证按序执行且不阻塞渲染) -->
-
-
-    <!-- 数学公式渲染（MathJax v3 TeX→SVG） -->
+    <link href="static/css/astral.css?v=summer5" rel="stylesheet" />
+    <!-- Prevent theme flash on load -->
     <script>
-        window.MathJax = {
-            tex: {
-                inlineMath: [["$","$"],["\\(","\\)"]],
-                displayMath: [["$$","$$"],["\\[","\\]"]],
-                processEscapes: true,
-                processEnvironments: true
-            },
-            options: {
-                skipHtmlTags: {"tags": ["script","noscript","style","textarea","pre","code"]}
-            },
-        };
+        (function () {
+            try {
+                var saved = localStorage.getItem('themeMode');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark-mode-init');
+                }
+                if (localStorage.getItem('acgMode') === '1') {
+                    document.documentElement.classList.add('acg-mode-init');
+                }
+            } catch (e) {}
+        })();
     </script>
-    <script defer src="static/js/tex-svg.js"></script>
-    <script defer src="static/js/js-yaml.min.js"></script>
-    <script defer src="static/js/marked.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
-    <script defer src="static/js/scripts.js?v=97ae1dc0d6"></script>
-    
+
+    <!-- Main Application Script (heavy libs like MathJax/marked/hljs/js-yaml are lazy-loaded on demand) -->
+    <script defer src="static/js/astral.js?v=summer6"></script>
+    <script defer src="static/js/scripts.js?v=summer4"></script>
 </head>
 
 <body id="page-top">
-    <!-- noscript 降级:禁用 JS 时提供内容导航(SEO 与可访问性) -->
+    <script>
+        if (document.documentElement.classList.contains('dark-mode-init')) {
+            document.body.classList.add('dark-mode');
+            document.documentElement.classList.remove('dark-mode-init');
+        }
+        if (document.documentElement.classList.contains('acg-mode-init')) {
+            document.body.classList.add('acg-mode');
+            document.documentElement.classList.remove('acg-mode-init');
+        }
+    </script>
+
+    <!-- noscript 降级:禁用 JS 时提供内容导航 -->
     <noscript>
         <div style="padding: 2rem; text-align: center; background: #fff3cd; color: #856404;">
             <p>本站依赖 JavaScript 动态加载内容。请启用 JavaScript 以获得完整体验。</p>
-            <p>或直接访问以下页面:</p>
+            <p>或直接访问以下页面：</p>
             <p>
                 <a href="contents/pages/home.html">首页</a> |
                 <a href="contents/pages/research.html">研究</a> |
                 <a href="contents/pages/publications.html">论文</a> |
-                <a href="contents/pages/anime.html">娱乐</a> |
                 <a href="contents/pages/contact.html">联系</a>
             </p>
         </div>
     </noscript>
-    <header class="site-header">
-        <a class="wordmark" href="#home">末玉 <i>Moyu</i></a>
-        <nav id="navbarResponsive" aria-label="主导航">
-            <a class="nav-link" href="#home">首页</a><a class="nav-link" href="#research">研究</a>
-            <a class="nav-link" href="#publications">论文</a><a class="nav-link" href="#anime">影音</a>
-            <a class="nav-link" href="#contact">联系</a>
-        </nav>
-        <span id="avatar"><img src="static/assets/img/ZZZ.jpeg" alt="切换日夜主题" title="切换日夜主题" tabindex="0" role="button"></span>
-    </header>
-    <div id="home-page-mount"></div>
-    <div id="research-page-mount"></div>
-    <div id="anime-page-mount"></div>
-    <div id="publications-page-mount"></div>
 
-    <!-- Night Mode Toggle & Notification Capsule -->
-    
-    <div id="load-toast" class="shadow" style="position:fixed; right:24px; top:24px; z-index:9999; background:#fff; color:#333; border:1px solid rgba(0,0,0,.08); border-radius:999px; padding:8px 14px; display:none;">
-        <span id="load-toast-text">已加载</span>
+    <!-- 里世界专属自然氛围层（日间晴空微风 / 夜间夏夜萤火与流星，表世界完全隐藏） -->
+    <div id="acg-atmosphere" class="acg-atmosphere" aria-hidden="true">
+        <div class="acg-sky-glow"></div>
+        <div class="acg-particles" id="acg-particles"></div>
     </div>
+
+    <header class="site-header">
+        <a class="wordmark" href="#home">末玉 <i>Moyu</i><span class="wordmark-acg-tag" aria-hidden="true">澄空物语</span></a>
+        <nav id="navbarResponsive" aria-label="主导航">
+            <a class="nav-link" href="#home" data-world="both" data-mag="首页" data-acg="澄空扉页">首页</a>
+            <a class="nav-link" href="#research" data-world="mag">研究</a>
+            <a class="nav-link" href="#publications" data-world="mag">论文</a>
+            <a class="nav-link" href="#anime" data-world="acg">夏日放映厅</a>
+            <a class="nav-link" href="#contact" data-world="both" data-mag="联系" data-acg="海风邮筒">联系</a>
+        </nav>
+        <span id="avatar" class="avatar-easter-egg" data-hint="点我切换昼夜 ✦">
+            <img src="static/assets/img/ZZZ.jpeg" alt="切换日夜主题（彩蛋）" title="点击头像切换昼夜模式" tabindex="0" role="button" aria-pressed="false" />
+            <span class="avatar-mode-dot" aria-hidden="true">☾</span>
+        </span>
+    </header>
+
+    <main>
+        <div id="home-page-mount"></div>
+        <div id="research-page-mount"></div>
+        <div id="publications-page-mount"></div>
+        <div id="anime-page-mount"></div>
+        <div id="contact-page-mount"></div>
+    </main>
 
     <!-- Image Lightbox Overlay -->
     <div id="lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
@@ -145,28 +150,52 @@
             <img id="lightbox-img" alt="预览图片" />
         </div>
     </div>
-    <div id="contact-page-mount"></div>
 
-    <!-- Footer-->
-    <button class="back-to-top" type="button" hidden><span aria-hidden="true">↑</span> 返回顶部</button>
+    <!-- Back to Top, Dimension Flash, Bookmark Toast & Footer -->
+    <div id="dimension-flash" class="dimension-flash" aria-hidden="true"></div>
+    <div id="bookmark-toast" class="bookmark-toast" role="status" aria-live="polite" hidden></div>
+    <div class="floating-controls">
+        <button class="acg-exit-btn" id="acg-exit-btn" type="button" hidden title="返回学术杂志模式">✦ 返回杂志风</button>
+        <button class="back-to-top" type="button" hidden><span aria-hidden="true">↑</span> 返回顶部</button>
+    </div>
+    <aside id="mini-player" aria-label="迷你播放器" hidden>
+        <button id="mini-fold" type="button" aria-expanded="true" aria-controls="mini-controls" title="收起播放器">♫</button>
+        <div id="mini-controls">
+            <a href="#anime" id="mini-title"></a>
+            <button type="button" data-deck="prev" aria-label="上一首">❮</button>
+            <button type="button" data-deck="play" aria-label="播放或暂停">▶</button>
+            <button type="button" data-deck="next" aria-label="下一首">❯</button>
+            <input id="mini-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度">
+            <input id="mini-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="音量">
+        </div>
+    </aside>
     <footer>
         <div class="container px-4">
-            <div class="footer-counter">
-                <span>累计访问</span>
-                <img id="site-visit-count" alt="访问计数暂不可用" />
+            <div class="visitor-colophon" id="footer-counter">
+                <div class="colophon-line">
+                    <span class="colophon-kicker" id="colophon-left">VISITOR LOG</span>
+                    <span class="colophon-sep" aria-hidden="true">&middot;</span>
+                    <button type="button" class="visitor-toggle" id="visitor-toggle" title="点我进入二次元模式 ✦" aria-label="切换杂志与二次元模式">
+                        <span class="colophon-num" id="visitor-mag-digits" aria-live="polite">
+                            <em>№</em> <strong id="visitor-num-text">0001</strong>
+                        </span>
+                        <span class="zzz-counter-badge" id="visitor-acg-digits" hidden aria-live="polite">
+                            <strong id="visitor-acg-text">0001</strong>
+                        </span>
+                    </button>
+                    <span class="colophon-sep" aria-hidden="true">&middot;</span>
+                    <span class="colophon-kicker" id="colophon-right">MOYU JOURNAL</span>
+                </div>
+                <div class="visitor-greeting" id="visitor-greeting"></div>
             </div>
-            <script>
-                document.getElementById('site-visit-count').src =
-                    'https://count.getloli.com/get/@Taowayi-guild-v2?theme=asoul&v=' + Date.now();
-            </script>
             <div class="footer-copy">
-                &copy; Moyu 2025-&infin; &middot;
-                <a href="https://github.com/Taowayi">GitHub</a> &middot;
-                <a href="https://space.bilibili.com/251781364">Bilibili</a>
+                &copy; Moyu 2025&ndash;&infin; &middot;
+                <a href="https://github.com/Taowayi" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+                <a href="https://space.bilibili.com/251781364" target="_blank" rel="noopener noreferrer">Bilibili</a><span class="footer-mag-only"> &middot;
+                <a href="https://inspirehep.net/authors/2867836" target="_blank" rel="noopener noreferrer">INSPIRE</a></span>
             </div>
         </div>
     </footer>
-
-
 </body>
+
 </html>

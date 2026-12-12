@@ -1,0 +1,1936 @@
+/* ==========================================================================
+   澄空物语 · Summer Story (二次元里世界专属样式 · 完全隔离表世界)
+   日间：蓝天白云 · 盛夏清风 · 青绿透明感
+   夜间：夏夜微风 · 深蓝淡紫 · 萤火与流星
+   ========================================================================== */
+
+.wordmark-acg-tag,
+#mini-player,
+.acg-atmosphere,
+[hidden] {
+    display: none !important;
+}
+
+/* 里世界隐藏学术页脚入口（INSPIRE） */
+body.acg-mode .footer-mag-only {
+    display: none !important;
+}
+
+/* ==================== 配色与立绘联动主题变量 ==================== */
+
+body.acg-mode {
+    --sky-primary: #2692d1;
+    --sky-secondary: #28b298;
+    --sky-warm: #f0b342;
+    --sky-soft: rgba(38, 146, 209, 0.14);
+    --sky-glass: rgba(255, 255, 255, 0.78);
+    --sky-glass-strong: rgba(255, 255, 255, 0.90);
+    --sky-border: rgba(38, 146, 209, 0.22);
+    --sky-shadow: 0 14px 36px rgba(32, 118, 172, 0.10);
+
+    --paper: #f1f8fd;
+    --paper-elev: rgba(255, 255, 255, 0.84);
+    --ink: #1a3548;
+    --soft-ink: #516f84;
+    --rule: rgba(38, 146, 209, 0.22);
+    --accent: var(--sky-primary);
+    --acg-accent: var(--sky-primary);
+    --acg-teal: var(--sky-secondary);
+    --acg-pink: #eb7a8d;
+    --acg-font: "Fredoka", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --acg-display: "Fredoka", "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
+
+    background:
+        radial-gradient(ellipse at 14% 8%, rgba(125, 211, 252, 0.34), transparent 46%),
+        radial-gradient(ellipse at 88% 10%, rgba(74, 214, 184, 0.24), transparent 44%),
+        radial-gradient(ellipse at 50% 96%, rgba(248, 217, 136, 0.18), transparent 42%),
+        linear-gradient(180deg, #dcf0ff 0%, #eff8fc 34%, #f7fbf8 72%, #f4f9fd 100%);
+    background-attachment: scroll;
+}
+
+/* 4 套立绘场景主题联动（日间） */
+body.acg-mode[data-scene="wind"] {
+    --sky-primary: #2692d1;
+    --sky-secondary: #28b298;
+    --sky-warm: #f0b342;
+}
+body.acg-mode[data-scene="tree"] {
+    --sky-primary: #2292b8;
+    --sky-secondary: #6f7be8;
+    --sky-warm: #42b895;
+}
+body.acg-mode[data-scene="breeze"] {
+    --sky-primary: #1fa698;
+    --sky-secondary: #3498db;
+    --sky-warm: #f2964b;
+}
+body.acg-mode[data-scene="dusk"] {
+    --sky-primary: #d96b7e;
+    --sky-secondary: #7e74d9;
+    --sky-warm: #f2a954;
+    background:
+        radial-gradient(ellipse at 18% 10%, rgba(251, 182, 162, 0.34), transparent 46%),
+        radial-gradient(ellipse at 86% 12%, rgba(167, 152, 240, 0.26), transparent 45%),
+        linear-gradient(180deg, #fceee8 0%, #f5f3fc 44%, #f4f8fc 100%);
+}
+
+/* 夜间模式：夏夜、深蓝、淡紫、萤火与月光 */
+body.dark-mode.acg-mode {
+    --sky-primary: #7dd3fc;
+    --sky-secondary: #a78bfa;
+    --sky-warm: #f7dc79;
+    --sky-soft: rgba(125, 211, 252, 0.14);
+    --sky-glass: rgba(18, 29, 53, 0.76);
+    --sky-glass-strong: rgba(23, 36, 66, 0.90);
+    --sky-border: rgba(147, 197, 253, 0.22);
+    --sky-shadow: 0 18px 42px rgba(4, 10, 24, 0.42);
+
+    --paper: #0d172b;
+    --paper-elev: rgba(20, 32, 58, 0.82);
+    --ink: #edf4ff;
+    --soft-ink: #a2b8d6;
+    --rule: rgba(147, 197, 253, 0.22);
+    --accent: var(--sky-primary);
+    --acg-accent: var(--sky-primary);
+    --acg-teal: #6ee7b7;
+    --acg-pink: #f4a4c0;
+
+    background:
+        radial-gradient(ellipse at 16% 12%, rgba(167, 139, 250, 0.20), transparent 45%),
+        radial-gradient(ellipse at 86% 14%, rgba(56, 189, 248, 0.18), transparent 44%),
+        radial-gradient(ellipse at 52% 92%, rgba(110, 231, 183, 0.10), transparent 42%),
+        linear-gradient(180deg, #091124 0%, #101b36 48%, #181f3f 100%);
+}
+body.dark-mode.acg-mode[data-scene="tree"] {
+    --sky-primary: #8be2f9;
+    --sky-secondary: #b79eff;
+}
+body.dark-mode.acg-mode[data-scene="breeze"] {
+    --sky-primary: #6ee7b7;
+    --sky-secondary: #7dd3fc;
+}
+body.dark-mode.acg-mode[data-scene="dusk"] {
+    --sky-primary: #f6b2c6;
+    --sky-secondary: #c4b5fd;
+    --sky-warm: #fcd581;
+}
+
+/* ==================== 自然氛围层（晴空光晕 / 夏夜萤火与流星） ==================== */
+
+body.acg-mode .acg-atmosphere {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+body.acg-mode .site-header,
+body.acg-mode main,
+body.acg-mode footer {
+    position: relative;
+    z-index: 1;
+}
+
+.acg-sky-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 52%),
+        url('../assets/img/Claude_YZU.webp') center top / cover no-repeat;
+    opacity: 0.13;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 82%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 82%);
+    transition: opacity 0.5s ease;
+}
+
+body.dark-mode.acg-mode .acg-sky-glow {
+    background:
+        radial-gradient(1.5px 1.5px at 16% 24%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 42% 14%, rgba(196, 181, 253, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 74% 28%, rgba(247, 220, 121, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 88% 12%, rgba(125, 211, 252, 0.85), transparent),
+        radial-gradient(1.2px 1.2px at 28% 58%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 64% 66%, rgba(196, 181, 253, 0.65), transparent);
+    background-size: 320px 260px;
+    opacity: 0.72;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 75%, transparent 100%);
+}
+
+.acg-particles {
+    position: absolute;
+    inset: 0;
+}
+
+.summer-breeze-mote {
+    position: absolute;
+    width: var(--size, 7px);
+    height: var(--size, 7px);
+    border-radius: 60% 40% 55% 45%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(125, 211, 252, 0.45));
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    opacity: 0;
+    animation: breezeFloat 10s ease-in-out infinite;
+}
+
+@keyframes breezeFloat {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.75) rotate(0deg); }
+    20% { opacity: 0.65; }
+    80% { opacity: 0.45; }
+    100% { opacity: 0; transform: translate(90px, 55px) scale(1.1) rotate(120deg); }
+}
+
+.summer-firefly {
+    position: absolute;
+    width: var(--size, 6px);
+    height: var(--size, 6px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8cc 0%, #f7dc79 45%, transparent 72%);
+    box-shadow: 0 0 12px rgba(247, 220, 121, 0.78);
+    opacity: 0;
+    animation: fireflyDrift 7s ease-in-out infinite;
+}
+
+@keyframes fireflyDrift {
+    0%, 100% { opacity: 0.08; transform: translate(0, 0) scale(0.8); }
+    35% { opacity: 0.88; transform: translate(18px, -22px) scale(1.15); }
+    68% { opacity: 0.35; transform: translate(-14px, -38px) scale(0.95); }
+}
+
+.summer-meteor {
+    position: absolute;
+    width: 110px;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(186, 230, 253, 0.92), #fff);
+    transform: rotate(-32deg);
+    opacity: 0;
+    animation: meteorStreak 14s ease-in infinite;
+}
+
+@keyframes meteorStreak {
+    0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-32deg); }
+    91% { opacity: 0.9; }
+    96% { opacity: 0; transform: translate(-240px, 150px) rotate(-32deg); }
+    100% { opacity: 0; }
+}
+
+/* ==================== 导航栏与页脚（里世界透明清新风格） ==================== */
+
+body.acg-mode .site-header {
+    margin-top: 16px;
+    padding: 10px 22px;
+    min-height: 62px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--sky-border);
+    border-radius: 999px;
+    box-shadow: var(--sky-shadow);
+    clip-path: none;
+}
+
+body.acg-mode .wordmark {
+    font-family: var(--acg-font);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+body.acg-mode .wordmark::before {
+    content: '✦ ';
+    color: var(--sky-primary);
+}
+
+body.acg-mode .wordmark-acg-tag {
+    display: inline-flex !important;
+    align-items: center;
+    margin-left: 10px;
+    padding: 2px 11px;
+    border-radius: 999px;
+    font: 500 0.72rem / 1.4 var(--body-sans);
+    letter-spacing: 0.1em;
+    color: var(--sky-primary);
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    transform: none;
+}
+
+body.acg-mode #navbarResponsive .nav-link {
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.acg-mode #navbarResponsive .nav-link:hover,
+body.acg-mode #navbarResponsive .nav-link.active {
+    background: var(--sky-soft);
+    color: var(--sky-primary);
+}
+
+body.acg-mode #navbarResponsive .nav-link::after {
+    display: none;
+}
+
+body.acg-mode .page h2 {
+    font-family: var(--acg-font);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+body.acg-mode button:focus-visible,
+body.acg-mode a:focus-visible {
+    outline: 2px solid var(--sky-primary);
+    outline-offset: 3px;
+}
+
+body.acg-mode .archive button,
+.film-filters button,
+#mini-player button {
+    background: none;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+}
+
+body.acg-mode footer {
+    background: linear-gradient(135deg, #1b6594 0%, #23868e 100%);
+    color: #eef8ff;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+body.dark-mode.acg-mode footer {
+    background: linear-gradient(135deg, #0b1428 0%, #162040 100%);
+    color: #dbeafe;
+    border-top: 1px solid rgba(125, 211, 252, 0.18);
+}
+
+body.acg-mode footer a,
+body.acg-mode .visitor-toggle {
+    color: #ffffff;
+}
+
+body.acg-mode .visitor-greeting {
+    color: rgba(240, 249, 255, 0.88);
+}
+
+body.acg-mode .zzz-counter-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    font: 600 1.02rem var(--acg-font);
+    letter-spacing: 0.08em;
+    color: #ffffff;
+}
+
+body.acg-mode .back-to-top,
+body.acg-mode .acg-exit-btn {
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    background: var(--sky-glass-strong);
+    color: var(--ink);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+body.acg-mode .acg-exit-btn {
+    color: var(--sky-primary);
+}
+
+body.acg-mode .back-to-top:hover,
+body.acg-mode .acg-exit-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-primary);
+}
+
+/* ==================== 首页：澄空剧场窗口（Galgame 双栏透光屏） ==================== */
+
+.summer-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(22px, 3.6vw, 44px);
+    align-items: center;
+    padding: clamp(24px, 3.6vw, 40px);
+    border-radius: 26px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    overflow: hidden;
+}
+
+.summer-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 88% 14%, color-mix(in srgb, var(--sky-primary) 16%, transparent), transparent 44%),
+        radial-gradient(circle at 12% 90%, color-mix(in srgb, var(--sky-secondary) 14%, transparent), transparent 42%);
+    pointer-events: none;
+}
+
+.summer-dialog,
+.summer-portrait {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.summer-time-bar {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+    padding: 5px 14px 5px 7px;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    font-size: 0.82rem;
+}
+
+.summer-time-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--sky-primary);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.76rem;
+}
+
+body.dark-mode.acg-mode .summer-time-chip {
+    color: #0d172b;
+}
+
+.summer-time-text {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.inscription {
+    color: var(--sky-secondary);
+    font: 600 0.76rem / 1.4 var(--acg-font);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.summer-dialog h1 {
+    margin: 8px 0 6px;
+    font: 600 clamp(2.4rem, 4.6vw, 3.6rem) / 1.15 var(--acg-font);
+    color: var(--ink);
+}
+
+.summer-dialog h1 i {
+    font-size: 0.56em;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--sky-primary);
+}
+
+.acg-mode .summer-dialog .quantum-trigger {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    margin-top: 2px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    color: var(--sky-primary);
+    background: var(--sky-soft);
+    border: 1px dashed var(--sky-border);
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.acg-mode .summer-dialog .quantum-trigger:hover {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--sky-primary) 22%, transparent);
+}
+
+.folio-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--sky-border);
+}
+
+.acg-mode .folio-tabs button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--soft-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acg-mode .folio-tabs button:hover {
+    color: var(--ink);
+    background: var(--sky-soft);
+}
+
+.acg-mode .folio-tabs button[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--sky-primary) 26%, transparent);
+}
+
+body.dark-mode.acg-mode .folio-tabs button[aria-pressed="true"] {
+    color: #0d172b;
+    font-weight: 600;
+}
+
+.zzz-tab-pane {
+    min-height: 158px;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--ink);
+}
+
+.zzz-tab-pane p {
+    margin: 0 0 12px;
+}
+
+.summer-hobby-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+
+.summer-hobby-tags span {
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--sky-secondary) 12%, var(--sky-glass-strong));
+    border: 1px solid var(--sky-border);
+}
+
+.summer-bili-inline {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--sky-primary);
+    text-decoration: none;
+}
+
+.summer-bili-inline:hover {
+    text-decoration: underline;
+}
+
+.zzz-hero-list {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.zzz-hero-list > div {
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--sky-primary) 7%, var(--sky-glass-strong));
+    border: 1px solid var(--sky-border);
+}
+
+.zzz-hero-list dt {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--sky-primary);
+    margin-bottom: 2px;
+}
+
+.zzz-hero-list dd {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--soft-ink);
+    line-height: 1.65;
+}
+
+/* 青春回忆时间线 */
+.youth-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 2px 0 2px 14px;
+    border-left: 2px dashed var(--sky-border);
+    display: grid;
+    gap: 12px;
+}
+
+.youth-timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding-left: 6px;
+}
+
+.youth-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sky-primary);
+    box-shadow: 0 0 0 3px var(--sky-soft);
+}
+
+.tl-year {
+    display: inline-block;
+    text-align: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--sky-soft);
+    color: var(--sky-primary);
+    font: 600 0.78rem / 1.5 var(--acg-font);
+}
+
+.youth-timeline strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+}
+
+.youth-timeline small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--soft-ink);
+}
+
+.folio-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+body.acg-mode .folio-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.acg-mode .folio-links a:first-child {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--sky-primary) 26%, transparent);
+}
+
+body.dark-mode.acg-mode .folio-links a:first-child {
+    color: #0d172b;
+    font-weight: 600;
+}
+
+body.acg-mode .folio-links a:last-child {
+    background: var(--sky-glass-strong);
+    color: var(--ink);
+    border: 1px solid var(--sky-border);
+}
+
+body.acg-mode .folio-links a:hover {
+    transform: translateY(-2px);
+}
+
+/* 右侧透光立绘展示窗 */
+.summer-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.portrait-halo {
+    position: absolute;
+    inset: -12px 10px 44px;
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--sky-primary) 28%, transparent), transparent 70%);
+    filter: blur(18px);
+    pointer-events: none;
+}
+
+.acg-mode .summer-portrait .art-window {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    padding: 8px;
+    border-radius: 22px;
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+    box-shadow: 0 18px 40px rgba(24, 96, 146, 0.16);
+    overflow: hidden;
+}
+
+.art-window img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    transition: object-position 0.35s ease;
+}
+
+.scene-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+    color: var(--ink);
+    font: 500 0.84rem var(--acg-font);
+    letter-spacing: 0.06em;
+}
+
+.acg-mode .scene-stepper button {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font: 500 1.4rem / 1 Georgia;
+    color: var(--sky-primary);
+    transition: background-color 0.18s ease;
+}
+
+.acg-mode .scene-stepper button:hover {
+    background: var(--sky-soft);
+}
+
+/* ==================== 首页中段：和纸胶带台词便签条 ==================== */
+
+.summer-quote-strip {
+    position: relative;
+    margin: 28px 0;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.quote-tape {
+    position: absolute;
+    top: -10px;
+    left: 28px;
+    width: 78px;
+    height: 20px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--sky-secondary) 45%, rgba(255, 255, 255, 0.55));
+    transform: rotate(-3deg);
+    opacity: 0.82;
+}
+
+.quote-body {
+    min-width: 0;
+}
+
+.quote-kicker {
+    font: 600 0.72rem / 1.4 var(--acg-font);
+    letter-spacing: 0.14em;
+    color: var(--sky-secondary);
+    margin-bottom: 6px;
+}
+
+.summer-quote-strip blockquote {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.summer-quote-strip .quote-en {
+    margin: 0 0 8px;
+    font: italic 400 0.88rem / 1.6 var(--book-serif);
+    color: var(--soft-ink);
+    letter-spacing: 0.01em;
+}
+
+.summer-quote-strip cite {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--soft-ink);
+}
+
+.acg-mode .quote-shuffle-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--sky-primary);
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.acg-mode .quote-shuffle-btn:hover {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--sky-primary) 22%, transparent);
+}
+
+/* ==================== 首页底部：盛夏口袋 · 愿望小笺 ==================== */
+
+.summer-wish {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 22px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+}
+
+.summer-wish-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.summer-wish h2 {
+    margin: 0;
+    font-size: 1.24rem;
+}
+
+.summer-wish small {
+    margin-left: 8px;
+    font: 600 0.76rem var(--acg-font);
+    letter-spacing: 0.14em;
+    color: var(--sky-secondary);
+}
+
+.stamps-hint {
+    font-size: 0.82rem;
+    color: var(--soft-ink);
+}
+
+.wish-grid {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.wish-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--sky-primary) 5%, var(--sky-glass-strong));
+    border: 1px solid var(--sky-border);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wish-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-primary);
+}
+
+.wish-tag {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font: 600 0.72rem / 1.4 var(--acg-font);
+    color: var(--sky-primary);
+    background: var(--sky-soft);
+}
+
+.wish-card strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.wish-card p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.64;
+    color: var(--soft-ink);
+}
+
+/* ==================== 影音页：夏日放映厅 × 透明 CD 随身听 ==================== */
+
+body.acg-mode .acg-masthead {
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--sky-border);
+}
+
+body.acg-mode .acg-kicker {
+    color: var(--sky-secondary);
+    font: 600 0.76rem / 1.4 var(--acg-font);
+    letter-spacing: 0.14em;
+    margin-bottom: 4px;
+}
+
+body.acg-mode .acg-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+body.acg-mode .acg-section-head h3 {
+    margin: 0;
+    font: 600 1.2rem var(--acg-font);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.acg-mode .acg-section-head h3 i {
+    color: var(--sky-primary);
+}
+
+body.acg-mode .acg-section-sub {
+    font: 600 0.72rem var(--acg-font);
+    letter-spacing: 0.14em;
+    color: var(--soft-ink);
+}
+
+/* 透明 CD 随身听 */
+body.acg-mode .music-deck.is-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+}
+
+body.acg-mode .deck-wide-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding-right: 18px;
+    border-right: 1px dashed var(--sky-border);
+}
+
+body.acg-mode .vinyl-disc {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background:
+        radial-gradient(circle at center, var(--paper) 0 9px, rgba(255, 255, 255, 0.9) 9px 12px, transparent 12px),
+        conic-gradient(from 40deg, #bae6fd, #a7f3d0, #fde68a, #ddd6fe, #bae6fd);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(38, 146, 209, 0.24);
+    cursor: pointer;
+}
+
+body.dark-mode.acg-mode .vinyl-disc {
+    background:
+        radial-gradient(circle at center, #0d172b 0 9px, rgba(147, 197, 253, 0.8) 9px 12px, transparent 12px),
+        conic-gradient(from 40deg, #38bdf8, #818cf8, #6ee7b7, #f472b6, #38bdf8);
+    border-color: rgba(186, 230, 253, 0.55);
+}
+
+body.acg-mode .deck-btn {
+    font: 600 0.85rem var(--body-sans);
+    border-radius: 999px;
+    border: 1px solid var(--sky-border);
+    background: var(--sky-glass-strong);
+    color: var(--ink);
+}
+
+body.acg-mode .deck-btn.is-main {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    border-color: transparent;
+}
+
+body.dark-mode.acg-mode .deck-btn.is-main {
+    color: #0d172b;
+}
+
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--soft-ink);
+}
+
+body.acg-mode input[type="range"] {
+    accent-color: var(--sky-primary);
+    min-width: 0;
+}
+
+body.acg-mode .track-list button {
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: color-mix(in srgb, var(--sky-primary) 5%, transparent);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+body.acg-mode .track-list button:hover,
+body.acg-mode .track-list button.is-active {
+    background: var(--sky-soft);
+    border-color: var(--sky-border);
+}
+
+/* 跨页悬浮迷你播放器 */
+body.acg-mode #mini-player:not([hidden]) {
+    position: fixed;
+    display: flex !important;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 14px;
+    z-index: 35;
+    max-width: calc(100vw - 28px);
+    padding: 6px 10px;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--sky-glass-strong);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--ink);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+}
+
+body.acg-mode[data-page="anime"][data-room=""] #mini-player {
+    display: none !important;
+}
+
+body.acg-mode:has(#mini-player:not([hidden])) footer {
+    padding-bottom: 104px;
+}
+
+#mini-player button {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 0.96rem;
+    color: var(--sky-primary);
+}
+
+#mini-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 144px) repeat(3, 34px);
+    align-items: center;
+    gap: 0 3px;
+    padding: 0 6px 4px;
+}
+
+#mini-title {
+    color: var(--ink);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.84rem;
+    text-decoration: none;
+}
+
+#mini-controls input {
+    width: 100%;
+    accent-color: var(--sky-primary);
+}
+
+#mini-volume {
+    grid-column: span 3;
+}
+
+/* 真实海报放映厅 */
+.tavern-tickets,
+.character-section,
+.album-section {
+    margin-top: 38px;
+}
+
+.film-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.film-filters button {
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--soft-ink);
+    background: var(--sky-glass);
+    border: 1px solid var(--sky-border);
+    transition: all 0.2s ease;
+}
+
+.film-filters button[aria-pressed="true"] {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    border-color: transparent;
+}
+
+body.dark-mode.acg-mode .film-filters button[aria-pressed="true"] {
+    color: #0d172b;
+    font-weight: 600;
+}
+
+body.acg-mode .screen-program.is-wall.poster-wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+body.acg-mode .poster-wall .ticket-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: 20px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    overflow: hidden;
+    transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+body.acg-mode .poster-wall .ticket-card:hover {
+    transform: translateY(-4px);
+}
+
+.poster-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--sky-primary) 12%, var(--paper));
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.poster-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+.poster-frame:hover img {
+    transform: scale(1.04);
+}
+
+.poster-badge,
+.poster-score {
+    position: absolute;
+    top: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.poster-badge {
+    left: 12px;
+    background: rgba(38, 146, 209, 0.88);
+    color: #ffffff;
+}
+
+.poster-badge.is-pink {
+    background: rgba(235, 112, 138, 0.90);
+}
+
+.poster-badge.is-teal {
+    background: rgba(38, 174, 152, 0.90);
+}
+
+.poster-score {
+    right: 12px;
+    background: rgba(15, 23, 42, 0.68);
+    color: #fde68a;
+}
+
+.ticket-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 18px;
+}
+
+.poster-wall .ticket-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.poster-wall .ticket-title:hover {
+    color: var(--sky-primary);
+}
+
+.poster-wall .ticket-note {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--soft-ink);
+}
+
+/* 喜欢的角色画廊 */
+.character-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.character-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    overflow: hidden;
+    transition: transform 0.22s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-3px);
+}
+
+.character-avatar {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.2;
+    padding: 0;
+    border: 0;
+    background: var(--sky-soft);
+    overflow: hidden;
+}
+
+.character-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+}
+
+.character-info {
+    padding: 12px 14px 14px;
+}
+
+.character-info strong {
+    display: block;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.character-origin {
+    display: inline-block;
+    margin: 3px 0 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--sky-primary);
+    background: var(--sky-soft);
+}
+
+.character-info p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.58;
+    color: var(--soft-ink);
+}
+
+/* 拍立得相簿与页底创作名片 */
+body.acg-mode .album-grid > a,
+body.acg-mode .album-grid > button {
+    position: relative;
+    padding: 10px 10px 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(38, 146, 209, 0.18);
+    box-shadow: 0 12px 28px rgba(20, 72, 112, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.dark-mode.acg-mode .album-grid > a,
+body.dark-mode.acg-mode .album-grid > button {
+    background: #17233f;
+    border-color: rgba(147, 197, 253, 0.22);
+}
+
+body.acg-mode .album-grid > a:hover,
+body.acg-mode .album-grid > button:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+}
+
+body.acg-mode .culture-foot {
+    margin-top: 38px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    background: var(--sky-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+}
+
+body.acg-mode .creator-chip {
+    border-radius: 999px;
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    color: var(--ink);
+}
+
+/* B 站磨砂玻璃动态数据卡片 */
+body.acg-mode .creator-bili {
+    border-left-color: var(--sky-border);
+}
+
+.bili-profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, #fb7299 10%, var(--sky-glass-strong)),
+        color-mix(in srgb, var(--sky-primary) 10%, var(--sky-glass-strong))
+    );
+    border: 1px solid color-mix(in srgb, #fb7299 28%, var(--sky-border));
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bili-profile-card:hover {
+    transform: translateY(-2px);
+    border-color: #fb7299;
+    box-shadow: 0 10px 24px rgba(251, 114, 153, 0.16);
+    color: var(--ink);
+}
+
+.bili-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.bili-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+}
+
+.bili-card-title i {
+    color: #fb7299;
+    font-size: 1.05rem;
+}
+
+.bili-card-arrow {
+    font-size: 0.92rem;
+    color: var(--soft-ink);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.bili-profile-card:hover .bili-card-arrow {
+    transform: translate(2px, -2px);
+    color: #fb7299;
+}
+
+.bili-stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bili-stat-pill {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+}
+
+.bili-stat-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--soft-ink);
+}
+
+.bili-stat-label i {
+    color: var(--sky-primary);
+}
+
+.bili-stat-val {
+    font: 600 1.02rem var(--acg-font);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+}
+
+/* ==================== 联系页：海风邮筒 · 夏日明信片 ==================== */
+
+body.acg-mode #contact-page > .container {
+    max-width: 1080px;
+}
+
+.zzz-quest-cards,
+.zzz-knot-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.zzz-quest-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 22px 0;
+}
+
+.zzz-knot-grid {
+    grid-template-columns: 1fr 1.65fr;
+    align-items: start;
+}
+
+.zzz-terminal-side {
+    display: grid;
+    gap: 16px;
+}
+
+.zzz-quest-card,
+.zzz-social-box,
+.zzz-gacha-box,
+.zzz-post-panel {
+    color: var(--ink);
+    text-align: left;
+    background: var(--sky-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid var(--sky-border);
+    box-shadow: var(--sky-shadow);
+    min-width: 0;
+}
+
+.zzz-quest-card {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zzz-quest-card::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 13px;
+    border: 1px dashed color-mix(in srgb, var(--sky-primary) 24%, transparent);
+    pointer-events: none;
+}
+
+.zzz-quest-card.is-selected,
+.zzz-quest-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-primary);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--sky-primary) 18%, transparent);
+}
+
+.zzz-quest-card.is-selected {
+    background: color-mix(in srgb, var(--sky-primary) 10%, var(--sky-glass-strong));
+}
+
+.zzz-post-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 日系明信片顶部轻盈彩条 */
+.zzz-post-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(
+        120deg,
+        var(--sky-primary) 0 18px,
+        transparent 18px 26px,
+        var(--sky-secondary) 26px 44px,
+        transparent 44px 52px
+    );
+    opacity: 0.72;
+}
+
+.zzz-q-top,
+.zzz-gacha-head,
+.zzz-social-links a {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.zzz-quest-card strong {
+    display: block;
+    font: 600 1.04rem var(--acg-font);
+    margin: 12px 0 6px;
+}
+
+.zzz-q-top,
+.zzz-selected-tag,
+.zzz-rank-badge {
+    color: var(--sky-primary);
+    font-weight: 600;
+}
+
+.zzz-code-tag,
+.zzz-quest-card small {
+    color: var(--soft-ink);
+    font-size: 0.82rem;
+}
+
+.zzz-quick-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.zzz-quick-chip,
+.zzz-alt-btn,
+.zzz-submit-btn,
+.zzz-gacha-btn,
+.zzz-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.zzz-copy-btn {
+    border-style: dashed;
+    background: var(--sky-soft);
+    color: var(--sky-primary);
+}
+
+.zzz-alt-btn:hover,
+.zzz-copy-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--sky-primary);
+    color: var(--sky-primary);
+    background: color-mix(in srgb, var(--sky-primary) 14%, var(--sky-glass-strong));
+}
+
+.zzz-quick-chip {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+}
+
+.zzz-submit-btn,
+.zzz-gacha-btn,
+.zzz-quick-chip:hover {
+    background: linear-gradient(135deg, var(--sky-primary), var(--sky-secondary));
+    color: #ffffff;
+    border-color: transparent;
+}
+
+body.dark-mode.acg-mode .zzz-submit-btn,
+body.dark-mode.acg-mode .zzz-gacha-btn,
+body.dark-mode.acg-mode .zzz-quick-chip:hover {
+    color: #0d172b;
+    font-weight: 600;
+}
+
+.zzz-knot button:disabled {
+    opacity: 0.55;
+}
+
+.zzz-social-links {
+    padding: 0;
+    margin: 12px 0 0;
+    list-style: none;
+    line-height: 2.4;
+}
+
+.zzz-social-links a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--sky-border);
+}
+
+.zzz-social-links a:hover {
+    color: var(--sky-primary);
+}
+
+.zzz-gacha-head {
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.chime-sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    color: var(--soft-ink);
+    background: var(--sky-soft);
+    border: 1px solid var(--sky-border);
+    cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.chime-sound-btn:hover {
+    color: var(--sky-primary);
+    border-color: var(--sky-primary);
+}
+
+.omikuji-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.wind-chime-icon {
+    font-size: 2rem;
+    line-height: 1;
+    display: inline-block;
+    transform-origin: top center;
+}
+
+.wind-chime-icon.is-ringing {
+    animation: chimeSwing 1.05s ease-in-out;
+}
+
+@keyframes chimeSwing {
+    0% { transform: rotate(0deg); }
+    18% { transform: rotate(18deg); }
+    38% { transform: rotate(-15deg); }
+    58% { transform: rotate(10deg); }
+    78% { transform: rotate(-6deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.zzz-gacha-box h3 {
+    margin: 0 0 2px;
+    font-size: 1.12rem;
+}
+
+.omikuji-sub {
+    margin: 0;
+    font-size: 0.76rem;
+    color: var(--soft-ink);
+}
+
+.omikuji-slip {
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    background: var(--sky-glass-strong);
+    border: 1px dashed var(--sky-border);
+}
+
+.zzz-gacha-result {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--soft-ink);
+}
+
+.omikuji-tied-note {
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--sky-secondary);
+    background: color-mix(in srgb, var(--sky-secondary) 12%, transparent);
+}
+
+.omikuji-rank-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.omikuji-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 12px;
+    border-radius: 8px;
+    font: 700 0.96rem var(--book-serif);
+    letter-spacing: 0.12em;
+    border: 1.5px solid currentColor;
+}
+
+.omikuji-seal.is-great { color: #d94646; background: rgba(217, 70, 70, 0.10); }
+.omikuji-seal.is-good { color: #e07a32; background: rgba(224, 122, 50, 0.10); }
+.omikuji-seal.is-mild { color: #1d9a82; background: rgba(29, 154, 130, 0.10); }
+.omikuji-seal.is-calm { color: #2692d1; background: rgba(38, 146, 209, 0.10); }
+.omikuji-seal.is-soft { color: #7c6ee6; background: rgba(124, 110, 230, 0.10); }
+.omikuji-seal.is-bad { color: #64748b; background: rgba(100, 116, 139, 0.12); }
+
+body.dark-mode.acg-mode .omikuji-seal.is-great { color: #fda4af; }
+body.dark-mode.acg-mode .omikuji-seal.is-good { color: #fdba74; }
+body.dark-mode.acg-mode .omikuji-seal.is-mild { color: #6ee7b7; }
+body.dark-mode.acg-mode .omikuji-seal.is-calm { color: #7dd3fc; }
+body.dark-mode.acg-mode .omikuji-seal.is-soft { color: #c4b5fd; }
+body.dark-mode.acg-mode .omikuji-seal.is-bad { color: #cbd5e1; }
+
+.omikuji-date {
+    font-size: 0.74rem;
+    color: var(--soft-ink);
+}
+
+.omikuji-poem {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    line-height: 1.72;
+    color: var(--ink);
+}
+
+.omikuji-comfort {
+    margin: 0 0 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--sky-warm) 14%, transparent);
+    border-left: 3px solid var(--sky-warm);
+}
+
+.omikuji-tips {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    font-size: 0.78rem;
+    color: var(--soft-ink);
+}
+
+.omikuji-tips strong {
+    display: inline-block;
+    padding: 0 6px;
+    margin-right: 4px;
+    border-radius: 4px;
+    background: var(--sky-soft);
+    color: var(--sky-primary);
+}
+
+.omikuji-song {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--sky-border);
+    font-size: 0.79rem;
+    line-height: 1.55;
+    color: var(--soft-ink);
+}
+
+.omikuji-song i {
+    color: var(--sky-secondary);
+    margin-top: 2px;
+}
+
+.omikuji-song strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.omikuji-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.omikuji-reroll-btn {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--sky-warm) 65%, transparent);
+    background: color-mix(in srgb, var(--sky-warm) 16%, var(--sky-glass-strong));
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.omikuji-reroll-btn:hover {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--sky-warm) 28%, var(--sky-glass-strong));
+}
+
+.omikuji-meta {
+    margin: 10px 0 0;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    color: var(--soft-ink);
+}
+
+.zzz-knot .form-control {
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+    border-radius: 12px;
+    color: var(--ink);
+}
+
+.zzz-knot .form-control::placeholder {
+    color: var(--soft-ink);
+    opacity: 0.78;
+}
+
+/* ==================== 响应式适配 ==================== */
+
+@media (max-width: 960px) {
+    .summer-stage {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    body.acg-mode .screen-program.is-wall.poster-wall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .zzz-quest-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .zzz-knot-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.acg-mode .music-deck.is-wide {
+        grid-template-columns: 1fr;
+    }
+
+    body.acg-mode .deck-wide-left {
+        padding-right: 0;
+        padding-bottom: 14px;
+        border-right: 0;
+        border-bottom: 1px dashed var(--sky-border);
+    }
+}
+
+@media (max-width: 700px) {
+    body.acg-mode .site-header {
+        border-radius: 22px;
+        padding: 12px 16px 10px;
+    }
+
+    .summer-quote-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .wish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.acg-mode .screen-program.is-wall.poster-wall {
+        grid-template-columns: 1fr;
+    }
+
+    body.acg-mode .floating-controls {
+        bottom: 92px;
+    }
+
+    body.acg-mode .acg-section-sub {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .character-grid,
+    .zzz-quest-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.acg-mode *,
+    body.acg-mode *::before,
+    body.acg-mode *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

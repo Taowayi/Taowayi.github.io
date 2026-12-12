@@ -1,74 +1,48 @@
 # 末玉 Moyu · 个人主页
 
-这里是我的研究、论文、随笔和影音记录。[访问主页](https://taowayi.github.io/)
+表世界为纯粹克制的**纸墨学术杂志**，点击页脚访问计数器可一键穿越至**里世界（二次元个人主页）**。[访问主页](https://taowayi.github.io/)
+
+## 双世界结构一览
+
+- **表世界（默认 · 学术杂志）**：`首页` / `研究` / `论文`（含 `#publications/all` 全量归档）/ `联系`
+- **里世界（点击页脚计数器触发 · 澄空物语二次元空间）**：`澄空扉页`（4 套立绘与文案主题全联动、青春时间线、中英双语每日动漫摘录、盛夏口袋愿望小笺）/ `夏日放映厅`（透明 CD 随身听 + 真实海报番剧墙 + 喜欢的角色画廊 + 拍立得相簿 + B 站磨砂数据卡片）/ `海风邮筒`（4 枚邮票话题明信片 + 带玻璃风铃音效的每日御神签系统）
+- **彩蛋与主题**：
+  - 右上角头像点击切换日/夜模式（`localStorage` 持久化），里世界同步切换盛夏晴昼微风与夏夜萤火流星氛围。
+  - 页脚访问统计数字可切换表/里世界；里世界右下角提供「✦ 返回杂志风」快捷按钮；迷你播放器支持跨页续播，退出里世界时自动暂停。
+  - 表/里世界使用两套独立计数器（`@Taowayi-journal-v1` 与 `@Taowayi-dimension-b`），本地 `127.0.0.1` 预览不刷计数，上线后自动从 `0001` 开始计数。
 
 ## 改内容时打开哪个文件
 
 | 想改什么 | 文件和位置 |
 | --- | --- |
-| 首页简介、教育经历、研究兴趣、近期爱好 | [home.html](contents/pages/home.html)。新增教育或访学经历时，在 `study-history` 的列表里复制一条 `<li>`，修改时间、学校和项目。 |
-| 首页封面 | 在 [图片目录](static/assets/img/) 放入照片，修改 [home.html](contents/pages/home.html) 中 `cover-photo` 里的 `src` 和图片说明 `alt`。首页封面与相册封面分别设置。 |
+| 表世界首页简介、教育经历、研究兴趣、封面图 | [home.html](contents/pages/home.html) 的 `.world-mag` 区块。封面优先加载 [Claude_YZU.webp](static/assets/img/Claude_YZU.webp)。 |
+| 里世界澄空扉页、3 个页签（含青春时间线）、立绘与愿望小笺 | 文案在 [home.html](contents/pages/home.html) 的 `.world-acg` 区块；立绘联动、中英双语每日摘录、风铃御神签与 B 站动态数据见 [astral.js](static/js/astral.js)。 |
 | 研究方向、关键词和合作介绍 | [research.html](contents/pages/research.html) |
-| 论文页栏目与统计卡片 | [publications.html](contents/pages/publications.html)。论文数据的来源和显示数量见下文。 |
-| 片单、歌单、相册和 B 站链接 | [anime.html](contents/pages/anime.html)。添加一部作品或一首歌时，复制对应列表中的一条 `<li>`；音乐放入 [音乐目录](static/assets/music/)，把按钮的 `data-track` 改为新文件路径。 |
-| 联系页介绍、平台链接、委托留言板文案 | [contact.html](contents/pages/contact.html)。换收件邮箱时，在 [scripts.js](static/js/scripts.js) 的 `initQuestBoard` 中更新 `mailParts` 的三段 Base64 编码，分别对应用户名、@ 和域名。默认邮箱、Gmail 和复制地址共用这个收件人。Base64 可解码。 |
-| 导航、页脚、访问计数器、浏览器标题、分享预览 | [index.html](index.html)。浏览器标题在 `<title>`，分享标题、简介和图片在文件开头的元信息里。 |
-| 配色、深色模式、字体、间距和手机布局 | [magazine.css](static/css/magazine.css)。全站纸色、文字色和强调色在开头的 `:root` 中，深色模式在 `body.dark-mode` 中。 |
-
-页面片段会载入同一个 `index.html`。写图片、音乐和文章路径时从仓库根目录起写，例如 `static/assets/img/Claude_YZU.jpg`。文件名的大小写和扩展名要与实际文件一致。
-
-## 加照片或新建子相册
-
-打开 [anime.html](contents/pages/anime.html)，找到末尾的 `<template id="album-library">`。这里每个 `<section>` 是一本子相册。
-
-- **往已有相册加照片**：把图片放入 `static/assets/img/`，在对应相册里追加一行 `<img>`。照片按书写顺序显示，`alt` 用来描述画面。
-- **换相册封面**：把 `data-cover` 从旧图片移到选中的图片上。没有指定时会使用第一张。
-- **新建相册**：在同一个 `<template>` 内追加下面这样的区块，把示例文件名替换成自己的照片。每本相册使用不同的 `id`，它也是相册网址的末段。改显示名称只需要改 `<h3>`。
-
-```html
-<section id="sky-notes">
-    <h3>天空手记</h3>
-    <img data-cover src="static/assets/img/clouds.jpg" alt="傍晚的层云" />
-    <img src="static/assets/img/moon.jpg" alt="楼顶上方的月亮" />
-</section>
-```
-
-影音页展示排在前面的 **两本**，点「更多相册」可以看到全部。想把某一本放到展示位，把它的整个 `<section>` 移到前两位即可。
+| 论文页栏目、统计卡片与全量归档 | [publications.html](contents/pages/publications.html)。默认显示前 5 篇，超过 5 篇自动出现「查看全部论文 →」跳转 `#publications/all`。 |
+| 夏日放映厅（歌单、番剧海报、喜欢的角色、拍立得相册） | [anime.html](contents/pages/anime.html)。音乐放入 `static/assets/music/`，海报/角色图在 `static/assets/img/anime/`，相册在末尾 `<template id="album-library">` 中增删。 |
+| 联系页（表世界学术致信 / 里世界海风邮筒） | [contact.html](contents/pages/contact.html) 分别对应 `.world-mag` 与 `.world-acg`；收件邮箱 Base64 与 4 种话题标签在 [scripts.js](static/js/scripts.js) 的 `initQuestBoard` 中修改。 |
+| 导航、页脚、分享预览元信息、资源版本号 | [index.html](index.html) 与 [404.html](404.html) |
+| 全部视觉配色、表/里世界样式、字体与响应式 | [magazine.css](static/css/magazine.css) 和 [astral.css](static/css/astral.css) |
 
 ## 写一篇随笔
 
-1. 在 [static/essays/](static/essays/) 新建 Markdown 文件并写正文，例如 `sky-notes.md`。正文中的一级到三级标题会生成阅读页目录。
-2. 打开 [essays.yml](contents/essays.yml)，在现有的 `items:` 下追加一条，与上一条的缩进对齐。
+1. 在 [static/essays/](static/essays/) 新建 Markdown 文件（可参考保留的示例文件 [welcome.md](static/essays/welcome.md)）。
+2. 在 [essays.yml](contents/essays.yml) 的 `items:` 下取消注释并追加一条记录（支持 `physics`、`code`、`literature`、`philosophy`、`other` 分类，支持 LaTeX 公式与代码高亮，均为按需动态加载）。
+3. 暂无正式随笔时，随笔空间自动展示「PREFACE · 卷首留白」默认页。
 
-```yaml
-  - title: "关于夜空的一点记录"
-    date: "2026-12-07"
-    category: other
-    file: static/essays/sky-notes.md
-    excerpt: "观测笔记与一些随想。"
-```
+## 更新会议报告与科普作品
 
-分类可选 `physics`、`code`、`literature`、`philosophy`、`other`，摘要 `excerpt` 可省略。研究页按日期预览最新三篇，随笔空间列出全部。
-
-## 更新论文、报告和科普作品
-
-- **论文**从 INSPIRE 作者记录自动读取。论文页按所选排序显示前五篇。调整篇数时在 [scripts.js](static/js/scripts.js) 搜索 `displayLimit`，切换作者记录则搜索 `authorRecid`。
-- **会议报告**在 [talks.yml](contents/talks.yml) 的 `items:` 下复制一条，修改 `title`、`event`、`location`、`date`。会议网页用 `link`，讲稿用 `slides`，这两个链接都可省略。
-- **科普作品**目前显示「暂无」。首次添加时，用自己的作品替换 [outreach.yml](contents/outreach.yml) 中的示例条目，然后在 [publications.html](contents/pages/publications.html) 启用带 `id="outreach-list"` 的区块，并移除「暂无」区块。以后只需更新 YAML。
+- **论文**：自动从 INSPIRE 作者记录读取并高亮本人姓名（`authorRecid = 2867836`）。
+- **会议报告**：编辑 [talks.yml](contents/talks.yml)。
+- **科普作品**：编辑 [outreach.yml](contents/outreach.yml) 后，在 [publications.html](contents/pages/publications.html) 取消注释 `outreach-list` 区块即可启用。
 
 ## 本地预览与发布
-
-在有 `index.html` 的仓库目录打开终端，运行：
 
 ```bash
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-访问 [本地首页](http://127.0.0.1:8000/) 或 [本地相册目录](http://127.0.0.1:8000/#anime/albums)。页面通过 HTTP 加载内容片段和 YAML 文件，预览结束后按 Ctrl+C 停止服务。
-
-修改 `magazine.css` 或 `scripts.js` 后，在 `index.html` 中找到对应文件，把链接末尾的 `?v=...` 换成本次更新的新标记，例如本次发布日期和序号。这样再次访问时浏览器会请求新版资源。
-
-发布前用 `git status` 确认改动和新增文件。把照片、音乐或 Markdown 正文与引用它们的页面或 YAML 一起提交，推送到 GitHub Pages 使用的发布分支即可。
+访问 `http://127.0.0.1:8000/` 预览（本地预览不会触发远程计数器递增）。修改样式或脚本后，同步更新 [index.html](index.html) 中对应的 `?v=...` 版本号，再用 `git status` 检查后推送到 GitHub Pages 发布分支即可。
 
 ## 许可
 

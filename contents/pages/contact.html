@@ -1,50 +1,168 @@
 <script>if (location.pathname.endsWith("/contents/pages/contact.html")) location.replace("../../index.html#contact");</script>
 <section id="contact-page" class="page">
     <div class="container px-5">
-        <h2>联系</h2>
-        <div class="letter-layout">
-            <aside class="letter-address">
-                <h3>写给末玉</h3>
-                <p>扬州大学物理科学与技术学院</p>
-                <p>欢迎来信交流中子星状态方程，也可以聊聊动画、音乐和漫展。</p>
-                <ul class="letter-links">
-                    <li><a href="https://inspirehep.net/authors/2867836"><span>学术档案</span> INSPIRE ↗</a></li>
-                    <li><a href="https://github.com/Taowayi"><span>代码与项目</span> GitHub ↗</a></li>
-                    <li><a href="https://space.bilibili.com/251781364"><span>影音动态</span> Bilibili ↗</a></li>
-                </ul>
-            </aside>
-            <div id="quest-board">
-                <h3>委托留言板</h3>
-                <p>填好后选择写信方式，再到邮箱里确认发送。</p>
-            <form id="quest-form" method="post">
-                <!-- Honeypot 反垃圾字段(对用户隐藏,机器人会填写) -->
-                <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
-                    <label>请勿填写此字段:<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="name" class="form-label">你的称呼</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="例：路过的勇者" required>
+        <!-- 表世界：纯粹学术书信页 -->
+        <div class="world-mag">
+            <header class="editorial-head">
+                <div class="page-kicker">CORRESPONDENCE · 联络与致信</div>
+                <h2>联系</h2>
+            </header>
+            <div class="letter-layout">
+                <aside class="letter-address">
+                    <h3>写给末玉</h3>
+                    <p>扬州大学物理科学与技术学院 · 科英布拉大学（UC）访学博士生</p>
+                    <p>欢迎来信交流中子星状态方程与核天体物理，也欢迎学术合作与讨论。</p>
+                    <ul class="letter-links">
+                        <li><a href="https://inspirehep.net/authors/2867836" target="_blank" rel="noopener noreferrer"><span>学术档案</span> INSPIRE ↗</a></li>
+                        <li><a href="https://github.com/Taowayi" target="_blank" rel="noopener noreferrer"><span>代码与项目</span> GitHub ↗</a></li>
+                        <li><a href="https://space.bilibili.com/251781364" target="_blank" rel="noopener noreferrer"><span>个人动态</span> Bilibili ↗</a></li>
+                    </ul>
+                </aside>
+                <div id="quest-board">
+                    <div class="board-header-row">
+                        <h3>在线致信</h3>
                     </div>
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">回复邮箱</label>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="例：hero@tavern.com" required>
-                    </div>
+                    <p>填写后选择发信方式，将在您的邮箱客户端中生成草稿以供确认发送。</p>
+                    <form id="quest-form" class="contact-mail-form" data-form-mode="mag" method="post">
+                        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+                            <label>请勿填写此字段:<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="mag-name" class="form-label">您的姓名 / 称呼</label>
+                                <input type="text" class="form-control" id="mag-name" name="name" placeholder="例：张三 / Dr. Smith" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="mag-email" class="form-label">回复邮箱</label>
+                                <input type="email" class="form-control" id="mag-email" name="email" placeholder="例：name@university.edu" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mag-message" class="form-label">来信内容</label>
+                            <textarea class="form-control" id="mag-message" name="message" rows="4" placeholder="学术交流、研究合作或其他想聊的话题…" required></textarea>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <button type="submit" class="btn btn-primary" disabled>
+                                <i class="bi bi-send-fill"></i> 用默认邮箱写信
+                            </button>
+                            <button type="submit" class="btn btn-outline-secondary" value="gmail" disabled>用 Gmail 网页版写信</button>
+                            <button type="button" class="btn btn-link copy-recipient-btn" disabled>复制收件地址</button>
+                        </div>
+                        <p class="form-feedback small mt-2" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
-                <div class="mb-3">
-                    <label for="message" class="form-label">委托内容</label>
-                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="写下你想传达的信息…" required></textarea>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <button type="submit" class="btn btn-primary" id="quest-submit-btn" disabled>
-                        <i class="bi bi-send-fill"></i> 用默认邮箱写信
-                    </button>
-                    <button type="submit" class="btn btn-outline-secondary" value="gmail" disabled>用 Gmail 网页版写信</button>
-                    <button type="button" class="btn btn-link" id="copy-recipient" disabled>复制收件地址</button>
-                </div>
-                <p id="quest-feedback" class="small mt-2" role="status" aria-live="polite"></p>
-            </form>
+            </div>
         </div>
+
+        <!-- 里世界：海风邮筒 · 夏日明信片 -->
+        <div class="world-acg zzz-knot summer-post">
+            <header class="editorial-head zzz-knot-head">
+                <div class="page-kicker">SUMMER POSTBOX · 寄往晴空的明信片</div>
+                <h2>海风邮筒</h2>
+            </header>
+
+            <!-- 顶部：4 枚邮票风格话题卡 -->
+            <div class="zzz-quest-cards" id="zzz-quest-cards" role="group" aria-label="选择明信片主题">
+                <button type="button" class="zzz-quest-card is-selected" data-quest-type="anime" aria-pressed="true">
+                    <div class="zzz-q-top"><span class="zzz-q-rank is-s"><i class="bi bi-film"></i> STAMP 01</span><span class="zzz-q-reward">安利番剧</span></div>
+                    <strong>一起聊番 / 安利</strong>
+                    <small>把你压箱底的宝藏神番或最近在追的新番寄给我</small>
+                </button>
+                <button type="button" class="zzz-quest-card" data-quest-type="music" aria-pressed="false">
+                    <div class="zzz-q-top"><span class="zzz-q-rank is-a"><i class="bi bi-disc"></i> STAMP 02</span><span class="zzz-q-reward">夏日点歌</span></div>
+                    <strong>往随身听塞一首歌</strong>
+                    <small>推荐一首适合晴空散步、写代码或夏夜循环的单曲</small>
+                </button>
+                <button type="button" class="zzz-quest-card" data-quest-type="coop" aria-pressed="false">
+                    <div class="zzz-q-top"><span class="zzz-q-rank is-c"><i class="bi bi-controller"></i> STAMP 03</span><span class="zzz-q-reward">同好扩列</span></div>
+                    <strong>约漫展 / 吉他 / 游戏</strong>
+                    <small>漫展偶遇、交流剪辑与吉他，或来局 PVZ / 三国杀</small>
+                </button>
+                <button type="button" class="zzz-quest-card" data-quest-type="signal" aria-pressed="false">
+                    <div class="zzz-q-top"><span class="zzz-q-rank is-b"><i class="bi bi-chat-heart"></i> STAMP 04</span><span class="zzz-q-reward">随手打卡</span></div>
+                    <strong>留下一句悄悄话</strong>
+                    <small>不用填太多，留一句喜欢的台词或打个招呼就好</small>
+                </button>
+            </div>
+
+            <div class="zzz-knot-grid">
+                <!-- 左侧：夏日风铃抽签 + 社交坐标 -->
+                <aside class="zzz-terminal-side">
+                    <div class="zzz-gacha-box omikuji-box" id="omikuji-box">
+                        <div class="zzz-gacha-head">
+                            <span class="zzz-rank-badge"><i class="bi bi-wind"></i> WIND CHIME · 御神签</span>
+                            <button type="button" class="chime-sound-btn" id="chime-sound-btn" aria-pressed="true" title="开关风铃音效">
+                                <i class="bi bi-volume-up"></i> <span>风铃声开</span>
+                            </button>
+                        </div>
+                        <div class="omikuji-header-row">
+                            <span class="wind-chime-icon" id="wind-chime-icon" aria-hidden="true">🎐</span>
+                            <div>
+                                <h3>夏日风铃签语</h3>
+                                <p class="omikuji-sub">每人每天可抽一次 · 抽到坏签可系走重抽</p>
+                            </div>
+                        </div>
+                        <div class="omikuji-slip" id="omikuji-slip" aria-live="polite">
+                            <p class="zzz-gacha-result" id="zzz-gacha-result">轻触下方按钮，听一声风铃清响，送来今天的幸运签与曲目推荐 ✦</p>
+                        </div>
+                        <div class="omikuji-actions">
+                            <button type="button" class="zzz-gacha-btn" id="zzz-gacha-btn">
+                                <i class="bi bi-bell"></i> <span>摇一摇风铃抽签</span>
+                            </button>
+                            <button type="button" class="omikuji-reroll-btn" id="omikuji-reroll-btn" hidden>
+                                <span>🎐 系走坏签 · 重抽一次</span>
+                            </button>
+                        </div>
+                        <p class="omikuji-meta" id="omikuji-meta"></p>
+                    </div>
+
+                    <div class="zzz-social-box">
+                        <div class="zzz-panel-en">常去的地方 · PLACES</div>
+                        <ul class="zzz-social-links">
+                            <li><a href="https://space.bilibili.com/251781364" target="_blank" rel="noopener noreferrer"><span><i class="bi bi-tv"></i> B站个人主页</span> <strong>GO ↗</strong></a></li>
+                            <li><a href="https://github.com/Taowayi" target="_blank" rel="noopener noreferrer"><span><i class="bi bi-code-slash"></i> GitHub 小玩具</span> <strong>GO ↗</strong></a></li>
+                            <li><a href="#anime"><span><i class="bi bi-disc"></i> 回夏日放映厅听歌</span> <strong>PLAY →</strong></a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- 右侧：海风明信片写信面板 -->
+                <div class="zzz-post-panel">
+                    <div class="board-header-row">
+                        <h3>写一张明信片 <span class="zzz-selected-tag" id="zzz-selected-tag">【番剧安利】</span></h3>
+                        <span class="zzz-code-tag">POSTCARD</span>
+                    </div>
+                    <p class="acg-quest-desc" id="zzz-quest-desc">点选下方贴纸标签可一键填入关键词，写下你想聊的作品吧！</p>
+                    <div class="zzz-quick-chips" id="zzz-quick-chips" aria-label="快捷标签"></div>
+                    <form id="acg-quest-form" class="contact-mail-form" data-form-mode="acg" method="post">
+                        <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+                            <label>请勿填写此字段:<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="acg-name" class="form-label" id="acg-label-name">你的昵称</label>
+                                <input type="text" class="form-control" id="acg-name" name="name" placeholder="例：路过的旅人 / 喜欢夏天的朋友" required />
+                            </div>
+                            <div class="col-md-6 mb-3" id="acg-extra-wrap">
+                                <label for="acg-extra" class="form-label" id="acg-label-extra">推荐作品名</label>
+                                <input type="text" class="form-control" id="acg-extra" name="extra" placeholder="例：《夏日口袋》 / 《风灵玉秀》" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="acg-message" class="form-label" id="acg-label-msg">想说的话</label>
+                            <textarea class="form-control" id="acg-message" name="message" rows="4" placeholder="快交出你压箱底的宝藏番剧，或者聊聊最打动你的名场面…" required></textarea>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <button type="submit" class="zzz-submit-btn" disabled>
+                                <span><i class="bi bi-send"></i> 投递明信片</span>
+                            </button>
+                            <button type="submit" class="zzz-alt-btn" value="gmail" disabled><span>用 Gmail 寄出</span></button>
+                            <button type="button" class="copy-recipient-btn zzz-copy-btn" disabled><i class="bi bi-clipboard"></i> <span>复制收件邮箱</span></button>
+                        </div>
+                        <p class="form-feedback small mt-2" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </section>

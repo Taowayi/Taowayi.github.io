@@ -2,44 +2,233 @@
 <section id="anime-page" class="page">
     <div class="container px-5">
         <div id="culture-overview">
-        <h2>影音手记</h2>
-        <div class="culture-spread">
-            <section><h3>片单</h3>
-            <ul class="screen-program">
-                <li><div><small>在看 · 评分 8.6</small><a href="https://www.bilibili.com/bangumi/play/ss6038">风灵玉秀 II ↗</a></div><p>画面惊艳，国风奇幻氛围拉满。</p></li>
-                <li><div><small>重温 · 评分 9.0</small><a href="https://www.bilibili.com/bangumi/play/ss48852">关于我转生变成史莱姆这件事 ↗</a></div><p>设定轻松治愈，世界观扩展有趣。</p></li>
-                <li><div><small>想补 · 期待值 8.8</small><a href="https://www.bilibili.com/video/BV1VV411e7Wr/">丹特丽安的书架 · 剪辑 ↗</a></div><p>文学气息浓厚，设定独特。</p></li>
-            </ul>
+            <header class="acg-masthead">
+                <div>
+                    <div class="acg-kicker">SUMMER SCREENING ROOM · 随身听 · 番剧收藏 · 喜欢的角色 · 拍立得</div>
+                    <h2>夏日放映厅</h2>
+                </div>
+            </header>
+
+            <!-- 顶部：日系透明 CD 随身听 -->
+            <section class="tavern-stage">
+                <div class="acg-section-head">
+                    <h3><i class="bi bi-disc"></i> 夏日随身听</h3>
+                    <span class="acg-section-sub">SUMMER WALKMAN</span>
+                </div>
+                <div class="music-deck is-wide" id="music-deck">
+                    <div class="deck-wide-left">
+                        <div class="deck-now-playing">
+                            <div class="vinyl-disc" id="vinyl-disc" role="button" tabindex="0" aria-label="点击唱片查看曲目小纸条" title="点一下唱片看看小纸条 ✦"></div>
+                            <div class="deck-meta">
+                                <div class="deck-label">NOW PLAYING</div>
+                                <div id="track-status" class="deck-track-name" role="status">点选右侧曲目，开启夏日 BGM</div>
+                            </div>
+                            <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                        </div>
+                        <label class="volume-row">音量 <input type="range" id="deck-volume" min="0" max="1" step="0.01" value="1"></label>
+                        <div class="deck-controls" id="deck-controls">
+                            <div class="deck-transport">
+                                <button type="button" class="deck-btn" id="deck-prev" aria-label="上一首" title="上一首">❮</button>
+                                <button type="button" class="deck-btn is-main" id="deck-play" aria-label="播放或暂停" title="播放 / 暂停">▶</button>
+                                <button type="button" class="deck-btn" id="deck-next" aria-label="下一首" title="下一首">❯</button>
+                            </div>
+                            <div class="deck-progress-wrap">
+                                <input type="range" class="deck-range" id="deck-seek" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
+                                <div class="deck-time-row">
+                                    <span id="deck-cur-time">0:00</span>
+                                    <span id="deck-dur-time">0:00</span>
+                                </div>
+                            </div>
+                            <button type="button" class="deck-btn" id="deck-mute" aria-label="静音切换" title="静音 / 取消静音">音</button>
+                        </div>
+                    </div>
+                    <div class="deck-wide-right">
+                        <ul class="track-list">
+                            <li>
+                                <button type="button" data-track="static/assets/music/Sou,いすぼくろ,ウォルピスカーター - 神のまにまに.mp3" data-artist="Sou / いすぼくろ / ウォルピスカーター">
+                                    <span class="track-no">01</span>
+                                    <span class="track-info">
+                                        <span class="track-title">神のまにまに</span>
+                                        <small>Sou / いすぼくろ / ウォルピスカーター</small>
+                                    </span>
+                                    <span class="track-play-icon" aria-hidden="true">▶</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" data-track="static/assets/music/ヨルシカ - 老人と海.mp3" data-artist="ヨルシカ">
+                                    <span class="track-no">02</span>
+                                    <span class="track-info">
+                                        <span class="track-title">老人と海</span>
+                                        <small>ヨルシカ</small>
+                                    </span>
+                                    <span class="track-play-icon" aria-hidden="true">▶</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" data-track="static/assets/music/歌愛ユキ,ゆこぴ - 強風オールバック.mp3" data-artist="歌愛ユキ / ゆこぴ">
+                                    <span class="track-no">03</span>
+                                    <span class="track-info">
+                                        <span class="track-title">強風オールバック</span>
+                                        <small>歌愛ユキ / ゆこぴ</small>
+                                    </span>
+                                    <span class="track-play-icon" aria-hidden="true">▶</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <audio id="culture-audio" preload="none" aria-label="歌单播放器"></audio>
+                </div>
             </section>
-            <section><h3>歌单</h3>
-                <ul class="track-list">
-                    <li><button type="button" data-track="static/assets/music/Sou,いすぼくろ,ウォルピスカーター - 神のまにまに.mp3">神のまにまに</button><small>Sou / いすぼくろ / ウォルピスカーター</small></li>
-                    <li><button type="button" data-track="static/assets/music/ヨルシカ - 老人と海.mp3">老人と海</button><small>ヨルシカ</small></li>
-                    <li><button type="button" data-track="static/assets/music/歌愛ユキ,ゆこぴ - 強風オールバック.mp3">強風オールバック</button><small>歌愛ユキ / ゆこぴ</small></li>
+
+            <!-- 中部：真实官方海报「夏日放映厅」 -->
+            <section class="tavern-tickets">
+                <div class="acg-section-head">
+                    <h3><i class="bi bi-film"></i> 追番与年度收藏</h3>
+                    <span class="acg-section-sub">ANIME POSTER WALL</span>
+                </div>
+                <div class="film-filters" role="group" aria-label="按观看状态筛选">
+                    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+                    <button type="button" data-filter="is-watching" aria-pressed="false">在看</button>
+                    <button type="button" data-filter="is-rewatch" aria-pressed="false">重温</button>
+                    <button type="button" data-filter="is-plan" aria-pressed="false">想补</button>
+                </div>
+                <ul class="screen-program is-wall poster-wall">
+                    <li class="ticket-card is-watching">
+                        <a class="poster-frame" href="https://www.bilibili.com/bangumi/play/ss6038" target="_blank" rel="noopener noreferrer" aria-label="前往 B 站查看《风灵玉秀 II》">
+                            <img src="static/assets/img/anime/fenglingyuxiu.webp" loading="lazy" decoding="async" alt="《风灵玉秀 II》官方海报" />
+                            <span class="poster-badge">在看</span>
+                            <span class="poster-score">★ 8.6</span>
+                        </a>
+                        <div class="ticket-body">
+                            <a class="ticket-title" href="https://www.bilibili.com/bangumi/play/ss6038" target="_blank" rel="noopener noreferrer">风灵玉秀 II <span>↗</span></a>
+                            <p class="ticket-note">水墨与江湖气兼具，打戏与画面氛围都很惊艳。</p>
+                        </div>
+                    </li>
+                    <li class="ticket-card is-rewatch">
+                        <a class="poster-frame" href="https://www.bilibili.com/bangumi/play/ss48852" target="_blank" rel="noopener noreferrer" aria-label="前往 B 站查看《关于我转生变成史莱姆这件事》">
+                            <img src="static/assets/img/anime/slime.webp" loading="lazy" decoding="async" alt="《关于我转生变成史莱姆这件事》官方海报" />
+                            <span class="poster-badge is-pink">重温</span>
+                            <span class="poster-score">★ 9.0</span>
+                        </a>
+                        <div class="ticket-body">
+                            <a class="ticket-title" href="https://www.bilibili.com/bangumi/play/ss48852" target="_blank" rel="noopener noreferrer">关于我转生变成史莱姆这件事 <span>↗</span></a>
+                            <p class="ticket-note">设定轻松治愈，看着小镇一点点热闹起来特别解压。</p>
+                        </div>
+                    </li>
+                    <li class="ticket-card is-plan">
+                        <a class="poster-frame" href="https://www.bilibili.com/video/BV1VV411e7Wr/" target="_blank" rel="noopener noreferrer" aria-label="前往 B 站查看《丹特丽安的书架》剪辑">
+                            <img src="static/assets/img/anime/dantalian.webp" loading="lazy" decoding="async" alt="《丹特丽安的书架》官方海报" />
+                            <span class="poster-badge is-teal">想补</span>
+                            <span class="poster-score">期待 8.8</span>
+                        </a>
+                        <div class="ticket-body">
+                            <a class="ticket-title" href="https://www.bilibili.com/video/BV1VV411e7Wr/" target="_blank" rel="noopener noreferrer">丹特丽安的书架 · 剪辑 <span>↗</span></a>
+                            <p class="ticket-note">古典文学气息浓厚，幻书与读姬的设定越品越浪漫。</p>
+                        </div>
+                    </li>
                 </ul>
-                <audio id="culture-audio" controls hidden preload="none" aria-label="歌单播放器"></audio>
-                <p id="track-status" role="status"></p>
             </section>
+
+            <!-- 喜欢的角色画廊 -->
+            <section class="character-section">
+                <div class="acg-section-head">
+                    <h3><i class="bi bi-heart"></i> 喜欢的角色</h3>
+                    <span class="acg-section-sub">FAVORITE CHARACTERS</span>
+                </div>
+                <ul class="character-grid">
+                    <li class="character-card">
+                        <div class="character-avatar">
+                            <img src="static/assets/img/venti.webp" loading="lazy" decoding="async" alt="温迪（原神）" />
+                        </div>
+                        <div class="character-info">
+                            <strong>温迪</strong>
+                            <span class="character-origin">《原神》· 蒙德</span>
+                            <p>像晴空清风一样自在的吟游诗人，总能让人心情轻快起来。</p>
+                        </div>
+                    </li>
+                    <li class="character-card">
+                        <div class="character-avatar">
+                            <img src="static/assets/img/anime/char-fengling.webp" loading="lazy" decoding="async" alt="风铃儿（风灵玉秀）" />
+                        </div>
+                        <div class="character-info">
+                            <strong>风铃儿</strong>
+                            <span class="character-origin">《风灵玉秀》</span>
+                            <p>潇洒明快的红衣侠女，举手投足都是畅快的少年气。</p>
+                        </div>
+                    </li>
+                    <li class="character-card">
+                        <div class="character-avatar">
+                            <img src="static/assets/img/anime/char-rimuru.webp" loading="lazy" decoding="async" alt="利姆露（关于我转生变成史莱姆这件事）" />
+                        </div>
+                        <div class="character-info">
+                            <strong>利姆露</strong>
+                            <span class="character-origin">《转生史莱姆》</span>
+                            <p>温柔又靠谱的萌王，在异世界搭起了让人向往的理想乡。</p>
+                        </div>
+                    </li>
+                    <li class="character-card">
+                        <div class="character-avatar">
+                            <img src="static/assets/img/anime/char-dalian.webp" loading="lazy" decoding="async" alt="妲丽安（丹特丽安的书架）" />
+                        </div>
+                        <div class="character-info">
+                            <strong>妲丽安</strong>
+                            <span class="character-origin">《丹特丽安的书架》</span>
+                            <p>爱吃甜点的黑衣读姬，带着旧书香气与一点可爱的小傲娇。</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 下部：拍立得夏日相簿 -->
+            <section class="album-section">
+                <div class="album-heading">
+                    <div class="acg-section-head mb-0">
+                        <h3><i class="bi bi-camera"></i> 拍立得相簿</h3>
+                        <span class="acg-section-sub">POLAROID ALBUM</span>
+                    </div>
+                    <a class="album-more-link" href="#anime/albums">翻开全部相簿 →</a>
+                </div>
+                <div id="album-preview" class="album-grid"></div>
+            </section>
+
+            <!-- 页底：我的创作与 B 站动态 -->
+            <aside class="culture-foot">
+                <div class="creator-block">
+                    <h3>日常创作与摸鱼</h3>
+                    <div class="creator-chips">
+                        <span class="creator-chip">植物大战僵尸</span>
+                        <span class="creator-chip">三国杀</span>
+                        <span class="creator-chip">动漫剪辑</span>
+                        <span class="creator-chip">吉他翻弹</span>
+                    </div>
+                </div>
+                <div class="creator-bili">
+                    <a class="bili-profile-card" href="https://space.bilibili.com/251781364" target="_blank" rel="noopener noreferrer">
+                        <div class="bili-card-head">
+                            <span class="bili-card-title"><i class="bi bi-tv"></i> 我的 B 站主页</span>
+                            <span class="bili-card-arrow">↗</span>
+                        </div>
+                        <div class="bili-stats-row" id="bili-stats-row">
+                            <div class="bili-stat-pill">
+                                <span class="bili-stat-label"><i class="bi bi-people"></i> 粉丝</span>
+                                <strong class="bili-stat-val" id="bili-fans-count">—</strong>
+                            </div>
+                            <div class="bili-stat-pill">
+                                <span class="bili-stat-label"><i class="bi bi-hand-thumbs-up"></i> 获赞</span>
+                                <strong class="bili-stat-val" id="bili-likes-count">—</strong>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </aside>
         </div>
-        <section class="album-section">
-            <div class="album-heading"><h3>相册</h3><a href="#anime/albums">更多相册 →</a></div>
-            <div id="album-preview" class="album-grid"></div>
-        </section>
-        <aside class="culture-foot"><div><h3>二次元创作</h3><p>植物大战僵尸 · 三国杀 · 动漫剪辑</p></div>
-            <div><h3><a href="https://space.bilibili.com/251781364">我的 B 站 ↗</a></h3>
-<a href="https://space.bilibili.com/251781364" target="_blank">
-<img alt="B站粉丝" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Frelation%2Fstat%3Fvmid%3D251781364&amp;query=data.follower&amp;label=粉丝&amp;color=804e3f&amp;logo=bilibili&amp;logoColor=white&amp;style=flat"/>
-</a><a href="https://space.bilibili.com/251781364" target="_blank">
-<img alt="获赞数" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.bilibili.com%2Fx%2Fweb-interface%2Fcard%3Fmid%3D251781364&amp;query=data.like_num&amp;label=获赞&amp;color=786442&amp;style=flat"/>
-</a>            </div>
-        </aside>
-        </div>
+
         <div id="album-browser" hidden></div>
         <!-- 按展示顺序添加子相册。每册用 data-cover 标出封面，其余图片按阅读顺序排列。 -->
         <template id="album-library">
             <section id="yangzhou-campus">
                 <h3>扬州校园</h3>
-                <img data-cover src="static/assets/img/Claude_YZU.jpg" alt="扬州大学校园上空的积云" />
+                <img data-cover src="static/assets/img/Claude_YZU.webp" alt="扬州大学校园上空的积云" />
             </section>
         </template>
     </div>
