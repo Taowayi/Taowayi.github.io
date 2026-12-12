@@ -1331,6 +1331,76 @@ body.acg-mode .creator-chip {
     color: var(--ink);
 }
 
+/* 自制独立游戏展示卡 */
+.indie-game-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--sky-primary) 11%, var(--sky-glass-strong)),
+        color-mix(in srgb, var(--sky-secondary) 11%, var(--sky-glass-strong))
+    );
+    border: 1px solid var(--sky-border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.indie-game-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sky-primary);
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--sky-primary) 18%, transparent);
+    color: var(--ink);
+}
+
+.indie-game-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+
+.indie-game-title {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--ink);
+}
+
+.indie-game-title i {
+    color: var(--sky-primary);
+    font-size: 1.02rem;
+}
+
+.indie-game-title small {
+    font: 500 0.78rem var(--acg-font);
+    color: var(--soft-ink);
+}
+
+.indie-game-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--sky-primary);
+    background: var(--sky-glass-strong);
+    border: 1px solid var(--sky-border);
+}
+
+.indie-game-desc {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.6;
+    color: var(--soft-ink);
+}
+
 /* B 站磨砂玻璃动态数据卡片 */
 body.acg-mode .creator-bili {
     border-left-color: var(--sky-border);
