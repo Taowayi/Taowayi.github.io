@@ -687,7 +687,6 @@ function initDailyQuote() {
     const today = getTodayKey();
     let fallbackIdx = Number(today.replace(/-/g, '')) % fallbackQuotes.length;
     let fetching = false;
-    let initialized = false;
 
     const fetchWithTimeout = async (url, options = {}, timeoutMs = 4500) => {
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
@@ -726,7 +725,6 @@ function initDailyQuote() {
 
     const fetchDailyQuote = async (forceRefresh = false) => {
         if (fetching) return;
-        initialized = true;
         const cached = readArchive(CACHE_KEY, null);
         if (!forceRefresh && cached && cached.date === today && cached.text) {
             renderQuote(cached.text, cached.en || '', cached.source || '');
@@ -764,18 +762,7 @@ function initDailyQuote() {
         shuffleBtn.addEventListener('click', () => fetchDailyQuote(true));
     }
 
-    // 仅在真正进入里世界时拉取，避免表世界访问产生多余外网请求
-    if (isAcgMode()) {
-        fetchDailyQuote(false);
-    } else {
-        const onEnterAcg = (e) => {
-            if (e.detail?.enabled && !initialized) {
-                fetchDailyQuote(false);
-                window.removeEventListener('acgmodechange', onEnterAcg);
-            }
-        };
-        window.addEventListener('acgmodechange', onEnterAcg);
-    }
+    fetchDailyQuote();
 }
 
 // ==================== 玻璃风铃合成音效（Web Audio API · 零外部音频依赖） ====================
@@ -976,8 +963,6 @@ function initWindChimeOmikuji() {
 // ==================== 首页、筛选、B站统计与迷你播放器 ====================
 
 function initArchiveHome() {
-    bindAtmosphereEvents();
-
     const tabs = document.querySelectorAll('[data-zzz-tab]');
     const panes = document.querySelectorAll('[data-zzz-pane]');
     for (const tab of tabs) {
@@ -1097,10 +1082,18 @@ function initMiniPlayer(audio, tracks, currentIndex) {
         });
     });
 
+    // 只有新的播放事件可以重新打开，暂停或元数据事件不能撤销关闭。
+    document.getElementById('mini-close').addEventListener('click', () => {
+        mini.hidden = true;
+        audio.pause();
+    });
+    audio.addEventListener('play', () => {
+        if (!audio.paused && isAcgMode()) mini.hidden = false;
+    });
+
     function updateMini() {
         const track = tracks[currentIndex()];
         if (!track) return;
-        mini.hidden = false;
         const titleEl = document.getElementById('mini-title');
         if (titleEl) titleEl.textContent = track.querySelector('.track-title').textContent;
         if (play) {
@@ -1132,4 +1125,243 @@ function initMiniPlayer(audio, tracks, currentIndex) {
             volume.value = audio.muted ? 0 : audio.volume;
         });
     });
+}
+
+// ==================== 影音页：相簿 & 歌单 ====================
+
+function initAlbums() {
+    const library = document.querySelector('#album-library');
+    if (!library) return () => {};
+    const albums = Array.from(library.content.querySelectorAll('section'));
+    const browser = document.querySelector('#album-browser');
+    const overview = document.querySelector('#culture-overview');
+
+    function albumCard(album) {
+        const link = document.createElement('a');
+        link.href = '#anime/albums/' + album.id;
+        const photos = album.querySelectorAll('img');
+        const chosen = album.querySelector('img[data-cover]') || photos[0];
+        if (chosen) {
+            const wrap = document.createElement('div');
+            wrap.className = 'album-thumb-wrap';
+            const image = chosen.cloneNode();
+            image.alt = '';
+            image.loading = 'lazy';
+            wrap.append(image);
+            link.append(wrap);
+        }
+        const foot = document.createElement('div');
+        foot.className = 'album-card-foot';
+        const title = document.createElement('span');
+        title.textContent = album.querySelector('h3').textContent;
+        const count = document.createElement('span');
+        count.className = 'album-card-count';
+        count.textContent = `${photos.length} 张`;
+        foot.append(title, count);
+        link.append(foot);
+        return link;
+    }
+
+    const preview = document.querySelector('#album-preview');
+    if (preview) {
+        preview.replaceChildren(...albums.slice(0, 2).map(albumCard));
+    }
+
+    return function showAlbums(open, id) {
+        if (!overview || !browser) return;
+        overview.hidden = open;
+        browser.hidden = !open;
+        if (!open) return;
+
+        const album = albums.find((entry) => entry.id === id);
+        const back = document.createElement('a');
+        back.href = album ? '#anime/albums' : '#anime';
+        back.textContent = album ? '← 全部相簿' : '← 夏日放映厅';
+
+        const heading = document.createElement('h2');
+        heading.textContent = album ? album.querySelector('h3').textContent : '全部相簿';
+
+        const grid = document.createElement('div');
+        grid.className = 'album-grid';
+
+        if (album) {
+            for (const photo of album.querySelectorAll('img')) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.photoZoom = '';
+                button.setAttribute('aria-label', '放大图片：' + (photo.alt || '照片'));
+                const clone = photo.cloneNode();
+                clone.loading = 'lazy';
+                button.append(clone);
+                grid.append(button);
+            }
+        } else {
+            grid.append(...albums.map(albumCard));
+        }
+
+        browser.replaceChildren(back, heading, grid);
+    };
+}
+
+function initAudioPlayer() {
+    const player = document.getElementById('culture-audio');
+    if (!player) return;
+    const deck = document.getElementById('music-deck');
+    const status = document.getElementById('track-status');
+    const playBtn = document.getElementById('deck-play');
+    const prevBtn = document.getElementById('deck-prev');
+    const nextBtn = document.getElementById('deck-next');
+    const muteBtn = document.getElementById('deck-mute');
+    const seekBar = document.getElementById('deck-seek');
+    const curTimeEl = document.getElementById('deck-cur-time');
+    const durTimeEl = document.getElementById('deck-dur-time');
+    const buttons = Array.from(document.querySelectorAll('[data-track]'));
+    if (!buttons.length) return;
+
+    let activeIndex = -1;
+    let isSeeking = false;
+
+    const formatClock = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${String(s).padStart(2, '0')}`;
+    };
+
+    const updateProgressUI = (current, duration) => {
+        const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+        if (seekBar) {
+            seekBar.value = String(pct);
+            seekBar.style.setProperty('--progress', `${pct}%`);
+        }
+        if (curTimeEl) curTimeEl.textContent = formatClock(current);
+        if (durTimeEl) durTimeEl.textContent = formatClock(duration);
+    };
+
+    const syncDeckState = (playing) => {
+        if (deck) deck.classList.toggle('is-playing', playing);
+        if (playBtn) {
+            playBtn.textContent = playing ? 'Ⅱ' : '▶';
+        }
+        buttons.forEach((btn, idx) => {
+            const isCurrent = idx === activeIndex;
+            btn.classList.toggle('is-active', isCurrent);
+            const icon = btn.querySelector('.track-play-icon');
+            if (icon) icon.textContent = isCurrent && playing ? '❚❚' : '▶';
+        });
+    };
+
+    const playTrackAt = (index) => {
+        const safeIdx = ((index % buttons.length) + buttons.length) % buttons.length;
+        const button = buttons[safeIdx];
+        const titleEl = button.querySelector('.track-title');
+        const trackName = titleEl ? titleEl.textContent : button.textContent.trim();
+
+        activeIndex = safeIdx;
+        if (player.getAttribute('src') !== button.dataset.track) {
+            player.src = button.dataset.track;
+            updateProgressUI(0, 0);
+        }
+        if (status) status.textContent = trackName;
+        syncDeckState(true);
+        player.play().catch((error) => {
+            if (error.name !== 'AbortError') {
+                syncDeckState(false);
+                if (status) status.textContent = '播放受限，请再点一次播放键。';
+            }
+        });
+    };
+
+    player.addEventListener('play', () => syncDeckState(true));
+    player.addEventListener('pause', () => syncDeckState(false));
+    player.addEventListener('loadedmetadata', () => updateProgressUI(player.currentTime, player.duration));
+    player.addEventListener('timeupdate', () => {
+        if (!isSeeking) updateProgressUI(player.currentTime, player.duration);
+    });
+    initMiniPlayer(player, buttons, () => activeIndex);
+    player.addEventListener('ended', () => {
+        if (isAcgMode()) playTrackAt(activeIndex + 1);
+    });
+    player.addEventListener('error', () => {
+        syncDeckState(false);
+        if (status) status.textContent = '这首歌曲暂时无法播放。';
+    });
+
+    buttons.forEach((button, idx) => {
+        button.addEventListener('click', () => {
+            if (activeIndex === idx && !player.paused) {
+                player.pause();
+                return;
+            }
+            playTrackAt(idx);
+        });
+    });
+
+    if (playBtn) {
+        playBtn.addEventListener('click', () => {
+            if (activeIndex < 0) {
+                playTrackAt(0);
+            } else if (player.paused) {
+                player.play().catch(() => {});
+            } else {
+                player.pause();
+            }
+        });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => playTrackAt(activeIndex <= 0 ? buttons.length - 1 : activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => playTrackAt(activeIndex < 0 ? 0 : activeIndex + 1));
+
+    if (seekBar) {
+        seekBar.addEventListener('input', () => {
+            isSeeking = true;
+            const pct = parseFloat(seekBar.value) || 0;
+            seekBar.style.setProperty('--progress', `${pct}%`);
+            if (Number.isFinite(player.duration) && curTimeEl) {
+                curTimeEl.textContent = formatClock((pct / 100) * player.duration);
+            }
+        });
+        seekBar.addEventListener('change', () => {
+            const pct = parseFloat(seekBar.value) || 0;
+            if (Number.isFinite(player.duration)) {
+                player.currentTime = (pct / 100) * player.duration;
+            }
+            isSeeking = false;
+        });
+    }
+
+    if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+            player.muted = !player.muted;
+            muteBtn.textContent = player.muted ? '静' : '音';
+            muteBtn.setAttribute('aria-pressed', String(player.muted));
+        });
+    }
+
+    // 黑胶唱片点击小彩蛋
+    const vinyl = document.getElementById('vinyl-disc');
+    if (vinyl) {
+        const trackNotes = [
+            '♪ 《神のまにまに》：写代码卡壳时循环，心情立刻变轻快。',
+            '♪ 《老人と海》：适合吹着夏夜晚风散步，或看着窗外积云单曲循环的一首。',
+            '♪ 《強風オールバック》：出门遇大风脑内自动播放的洗脑神曲！',
+        ];
+        const triggerVinylEgg = () => {
+            vinyl.classList.remove('is-boost');
+            void vinyl.offsetWidth;
+            vinyl.classList.add('is-boost');
+            setTimeout(() => vinyl.classList.remove('is-boost'), 950);
+            const msg = activeIndex >= 0 && trackNotes[activeIndex]
+                ? trackNotes[activeIndex]
+                : '♪ 轻轻拨动了黑胶：先从歌单里挑一首放吧 ✦';
+            showBookmarkToast(msg);
+        };
+        vinyl.addEventListener('click', triggerVinylEgg);
+        vinyl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerVinylEgg();
+            }
+        });
+    }
 }

@@ -9,7 +9,7 @@
     <link rel="icon" type="image/x-icon" href="/static/assets/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&family=Spectral:ital,wght@0,400;0,600;1,400&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
     <style>
         :root {
             --paper: #f3eee1;
@@ -18,8 +18,8 @@
             --rule: #bcb7a5;
             --accent: #944524;
             --book-serif: "Spectral", "Noto Serif SC", "Songti SC", Georgia, serif;
-            --body-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-            --acg-display: "Fredoka", "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
+            --body-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            --acg-display: "Fredoka", "ZCOOL QingKe HuangYou", var(--body-sans);
         }
         body.dark-mode {
             --paper: #1e2822;
@@ -34,7 +34,7 @@
             --soft-ink: #517087;
             --rule: rgba(39, 149, 212, 0.24);
             --accent: #2795d4;
-            --acg-display: "Fredoka", "ZCOOL QingKe HuangYou", "Noto Sans SC", sans-serif;
+            --acg-display: "Fredoka", "ZCOOL QingKe HuangYou", var(--body-sans);
             background-image:
                 radial-gradient(circle at 14% 12%, rgba(43, 179, 154, 0.16), transparent 40%),
                 radial-gradient(circle at 86% 14%, rgba(39, 149, 212, 0.18), transparent 44%),
@@ -189,6 +189,10 @@
     </main>
     <script>
         if (document.body.classList.contains('acg-mode')) {
+            const fonts = document.createElement('link');
+            fonts.rel = 'stylesheet';
+            fonts.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=ZCOOL+QingKe+HuangYou&display=swap';
+            document.head.appendChild(fonts);
             document.getElementById('err-tag').textContent = '澄空物语 · 迷路的风筝';
             document.getElementById('err-title').textContent = '这阵夏风把页面吹到云朵后面了……';
             document.getElementById('err-desc').textContent = '你寻找的角落暂时不在视野里。先回到澄空扉页歇一会儿，或者去夏日放映厅听首歌吧。';

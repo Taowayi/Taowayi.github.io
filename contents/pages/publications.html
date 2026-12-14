@@ -18,7 +18,7 @@
                         <div class="kpi-icon"><i class="bi bi-journal-text"></i></div>
                         <div class="kpi-text">
                             <div class="kpi-label">文章数量</div>
-                            <div class="kpi-value" id="pub-total">0</div>
+                            <div class="kpi-value" id="pub-total">—</div>
                             <div class="kpi-sub">包含期刊、预印本与会议论文</div>
                         </div>
                     </div>
@@ -28,7 +28,7 @@
                         <div class="kpi-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 5C5.5 7 3 10.4 3 14.5V19h7v-7H6.5c.6-2 2-3.6 4.5-5L10 5zm10 0c-4.5 2-7 5.4-7 9.5V19h7v-7h-3.5c.6-2 2-3.6 4.5-5L20 5z"/></svg></div>
                         <div class="kpi-text">
                             <div class="kpi-label">引用总数</div>
-                            <div class="kpi-value" id="cite-total">0</div>
+                            <div class="kpi-value" id="cite-total">—</div>
                             <div class="kpi-sub">基于 INSPIRE 引用统计</div>
                         </div>
                     </div>
@@ -60,7 +60,7 @@
                 <div id="pub-more-row" class="pub-more-row" hidden>
                     <a id="pub-more-link" href="#publications/all">查看全部论文 →</a>
                 </div>
-                <div id="pub-hint" class="text-muted mt-2" style="font-size:.92rem;">正在从 INSPIRE 加载数据…</div>
+                <div id="pub-hint" role="status" class="text-muted mt-2" style="font-size:.92rem;">正在从 INSPIRE 加载数据…</div>
             </div>
 
             <div class="anime-card">
@@ -96,7 +96,7 @@
                 </a>
             </div>
             <ul id="pub-all-list"></ul>
-            <div id="pub-all-hint" class="text-muted mt-3" style="font-size:.92rem;"></div>
+            <div id="pub-all-hint" role="status" class="text-muted mt-3" style="font-size:.92rem;"></div>
         </div>
     </div>
 </section>

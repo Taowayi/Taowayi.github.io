@@ -1,0 +1,142 @@
+{
+  "updatedAt": "2026-12-13",
+  "records": [
+    {
+      "metadata": {
+        "titles": [
+          {
+            "title": "Asteroseismology of neutron stars with both hyperons and Δ resonances"
+          }
+        ],
+        "authors": [
+          {
+            "full_name": "Hao Sun"
+          },
+          {
+            "full_name": "Jia-Xing Niu",
+            "recid": 2867836
+          },
+          {
+            "full_name": "Yong Gao"
+          },
+          {
+            "full_name": "Hong-Bo Li"
+          },
+          {
+            "full_name": "Cheng-Jun Xia"
+          }
+        ],
+        "publication_info": [
+          {
+            "journal_title": "Physical Review D",
+            "year": 2026
+          }
+        ],
+        "arxiv_eprints": [
+          {
+            "value": "2606.24343"
+          }
+        ],
+        "dois": [
+          {
+            "value": "10.1103/hlzn-kp4n"
+          }
+        ],
+        "imprints": [
+          {
+            "date": "2026-12-01"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "titles": [
+          {
+            "title": "Properties and microscopic structures of dense stellar matter in relativistic mean field models"
+          }
+        ],
+        "authors": [
+          {
+            "full_name": "Jia-Xing Niu",
+            "recid": 2867836
+          },
+          {
+            "full_name": "Hao Sun"
+          },
+          {
+            "full_name": "Cheng-Jun Xia"
+          },
+          {
+            "full_name": "Toshiki Maruyama"
+          }
+        ],
+        "publication_info": [
+          {
+            "journal_title": "Physical Review C",
+            "year": 2026
+          }
+        ],
+        "arxiv_eprints": [
+          {
+            "value": "2506.11492"
+          }
+        ],
+        "dois": [
+          {
+            "value": "10.1103/x9fk-ykm1"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "titles": [
+          {
+            "title": "Effects of inner crusts on g-mode oscillations in neutron stars"
+          }
+        ],
+        "authors": [
+          {
+            "full_name": "Hao Sun"
+          },
+          {
+            "full_name": "Jia-Xing Niu",
+            "recid": 2867836
+          },
+          {
+            "full_name": "Hong-Bo Li"
+          },
+          {
+            "full_name": "Cheng-Jun Xia"
+          },
+          {
+            "full_name": "Enping Zhou"
+          },
+          {
+            "full_name": "Yiqiu Ma"
+          },
+          {
+            "full_name": "Ying-Xun Zhang"
+          }
+        ],
+        "publication_info": [
+          {
+            "journal_title": "Physical Review D",
+            "year": 2025
+          }
+        ],
+        "arxiv_eprints": [
+          {
+            "value": "2501.07188"
+          }
+        ],
+        "dois": [
+          {
+            "value": "10.1103/PhysRevD.111.103019"
+          }
+        ]
+      }
+    }
+  ]
+}
