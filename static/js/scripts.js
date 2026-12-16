@@ -398,6 +398,9 @@ function initVisitorCounter() {
 
     const isLocalPreview = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(window.location.hostname)
         || window.location.protocol === 'file:';
+    const isOwner = (() => {
+        try { return localStorage.getItem('moyuOwner') === '1'; } catch { return false; }
+    })();
 
     const MAG_COUNTER_NS = '@Taowayi-journal-v1';
     const ACG_COUNTER_NS = '@Taowayi-dimension-b';
@@ -433,7 +436,7 @@ function initVisitorCounter() {
     const createRemoteCounterFetcher = (namespace, cacheKey, onCount) => {
         let state = 'idle'; // idle | pending | done
         return () => {
-            if (isLocalPreview || state !== 'idle') return;
+            if (isLocalPreview || isOwner || state !== 'idle') return;
             state = 'pending';
             fetch(`https://count.getloli.com/get/${namespace}?theme=asoul&v=${Date.now()}`)
                 .then((r) => (r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status))))
@@ -1731,6 +1734,14 @@ function initRouter() {
         document.body.dataset.page = name;
         document.body.dataset.room = room;
         updateDocumentTitle(name);
+        if (typeof window.gtag === 'function') {
+            const pagePath = '/' + (room ? `#${name}/${room}` : `#${name}`);
+            window.gtag('event', 'page_view', {
+                page_title: document.title,
+                page_path: pagePath,
+                page_location: window.location.href,
+            });
+        }
         document.querySelectorAll('.page').forEach((page) => {
             page.classList.toggle('active', page.id === name + '-page');
         });

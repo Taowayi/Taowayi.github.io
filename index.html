@@ -85,8 +85,41 @@
         })();
     </script>
 
+    <!-- Google Analytics 4 (自动排除本地预览与站长本机访问：访问 ?owner=1 开启隐身，?owner=0 关闭) -->
+    <script>
+        (function () {
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var ownerParam = params.get('owner');
+                if (ownerParam === '1' || ownerParam === '0') {
+                    if (ownerParam === '1') localStorage.setItem('moyuOwner', '1');
+                    else localStorage.removeItem('moyuOwner');
+                    params.delete('owner');
+                    var nextQuery = params.toString();
+                    var cleanUrl = window.location.pathname + (nextQuery ? '?' + nextQuery : '') + window.location.hash;
+                    window.history.replaceState(null, '', cleanUrl);
+                }
+                var isLocal = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(window.location.hostname)
+                    || window.location.protocol === 'file:';
+                var isOwner = localStorage.getItem('moyuOwner') === '1';
+                if (isLocal || isOwner) return;
+
+                var gaId = 'G-2WDFYMVL38';
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function () { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', gaId, { send_page_view: false });
+
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+                document.head.appendChild(s);
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Main Application Script (heavy libs like MathJax/marked/hljs/js-yaml are lazy-loaded on demand) -->
-    <script defer src="static/js/scripts.js?v=summer9"></script>
+    <script defer src="static/js/scripts.js?v=summer10"></script>
 </head>
 
 <body id="page-top">
